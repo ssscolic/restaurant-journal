@@ -44,7 +44,15 @@ The UI only imports from `src/data/ports.ts`. To connect the backend, write Supa
 
 Edit `src/data/seed/restaurants.seed.json` (same fields, `price` 1-3, unique names). It is validated on load, and `npm test` checks it.
 
+## Shared want-to-try list (Phase 2)
+
+- `/list` is the couple's shared list. Add places by searching the database (diacritic-insensitive), or on the "Link or new place" tab: paste an Instagram or Google Maps link (we only read the URL, never fetch it), type the name, and the place is saved with the link as its source. A place missing from the database can be added by hand; if the name already exists you're offered the existing one.
+- Each item has a short note (tap to edit). The owner can remove anything; the partner only what they added.
+- The partner gets a personal link (`/p/<token>`) from the Home screen. It opens their view of the same list with no account. The device remembers the link, so a returning partner lands straight on it.
+- Link parsing lives in `src/lib/links.ts`; the list screens are in `src/features/list/` and are shared by owner and partner through a `ListScope` context.
+
 ## Known limits of the front-end-only build
 
 - Sign-in is a local stand-in; Google/Apple sign-in are disabled until the backend exists.
-- A partner on a different device cannot vote yet, because that needs shared storage. The decision session will use a pass-the-phone mode behind the same interface until Supabase is connected.
+- The partner link only works in the browser that created it, because tokens and lists live in that browser's localStorage. A partner on another device needs the Supabase backend. The `PartnerAccess` interface in `src/data/ports.ts` is where that swaps in.
+- The decision session will use a pass-the-phone mode behind the same interfaces until Supabase is connected.

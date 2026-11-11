@@ -54,11 +54,82 @@
     "reset": "Reset demo data",
     "resetConfirm": "This clears your account, couple and lists on this device. Continue?"
   },
-  "placeholder": {
-    "list": {
-      "title": "Want-to-try list",
-      "body": "Your shared list of places will live here."
+  "list": {
+    "title": "Want to try",
+    "count_one": "{{count}} place",
+    "count_other": "{{count}} places",
+    "add": "Add a place",
+    "emptyTitle": "Your list is empty",
+    "emptyBody": "Save places you'd love to try. Found one on Instagram? Paste the link and it's saved.",
+    "addedBy": "Added by {{name}}",
+    "yourFind": "Your find",
+    "remove": "Remove",
+    "removeConfirm": "Remove {{name}} from your list?",
+    "note": {
+      "label": "Note",
+      "placeholder": "e.g. saw on @someaccount, known for the burek",
+      "add": "+ Add a note"
     },
+    "source": {
+      "instagram": "Open Instagram",
+      "google-maps": "Open in Maps",
+      "other": "Open link"
+    }
+  },
+  "add": {
+    "title": "Add a place",
+    "done": "Done",
+    "tabSearch": "Search",
+    "tabManual": "Link or new place",
+    "searchLabel": "Search restaurants",
+    "searchPlaceholder": "Name, neighborhood or cuisine",
+    "results": "Search results",
+    "noResults": "Nothing matches “{{query}}”.",
+    "onList": "On your list",
+    "addBtn": "Add",
+    "addNamed": "Add {{name}} to your list",
+    "cantFind": "Can't find it? A new opening, perhaps. Add it yourself.",
+    "addYourself": "Add it yourself",
+    "linkLabel": "Instagram or Google Maps link (optional)",
+    "linkHint": "Paste a link to remember where you found it. You'll type the name yourself.",
+    "linkInvalid": "That doesn't look like a web link.",
+    "detected": {
+      "instagram": "Instagram link detected",
+      "instagramHandle": "Instagram link detected: @{{handle}}",
+      "google-maps": "Google Maps link detected",
+      "other": "Link saved as the source"
+    },
+    "sawOn": "Saw on @{{handle}}",
+    "name": "Restaurant name",
+    "nameRequired": "Please enter the restaurant's name.",
+    "alreadyKnown": "{{name}} is already in our database ({{where}}).",
+    "useThis": "Use this one",
+    "neighborhood": "Neighborhood",
+    "cuisine": "Cuisine",
+    "price": "Price",
+    "optional": "optional",
+    "note": "Note",
+    "submit": "Add to our list"
+  },
+  "invite": {
+    "title": "Invite {{partner}}",
+    "body": "Send this link once. It's {{partner}}'s personal key: nothing to install, no account.",
+    "linkLabel": "{{partner}}'s personal link",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "copiedNote": "Link copied. Send it to your partner.",
+    "share": "Share",
+    "shareText": "Join me on {{appName}} to pick where we eat.",
+    "demoNote": "Demo mode: this link only works in this browser until the backend is connected."
+  },
+  "partner": {
+    "invitedBy": "Hi {{name}}! {{owner}} invited you to your shared list of places to try.",
+    "notYou": "Not {{name}}? Sign in instead",
+    "invalidTitle": "This link doesn't work",
+    "invalidBody": "Ask your partner to send you the link again.",
+    "haveAccount": "I have an account"
+  },
+  "placeholder": {
     "decide": {
       "title": "Decide for tonight",
       "body": "The Secret 3 session arrives in the next phase."

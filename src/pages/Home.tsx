@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { brand } from '@/config/brand'
+import { InviteCard } from '@/features/partner/InviteCard'
 import { useServices } from '@/hooks/services'
 import { useSession } from '@/hooks/session'
 
@@ -41,6 +42,8 @@ export default function Home() {
           {t('home.addPlace')}
         </Link>
       </section>
+
+      <InviteCard />
 
       {count !== null ? (
         <p className="text-sm text-muted">

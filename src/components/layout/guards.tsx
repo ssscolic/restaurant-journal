@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { getSavedPartnerToken } from '@/features/partner/partnerSession'
 import { useSession } from '@/hooks/session'
 
 function Splash() {
@@ -29,10 +30,15 @@ export function RequireUser({ children }: { children: React.ReactNode }) {
   return children
 }
 
-/** Public entry: already-signed-in users skip ahead. */
+/**
+ * Public entry: signed-in users skip ahead, and a partner returning on a
+ * device that already opened their link goes straight back to it.
+ */
 export function PublicOnly({ children }: { children: React.ReactNode }) {
   const { status, user } = useSession()
   if (status === 'loading') return <Splash />
   if (user) return <Navigate to="/" replace />
+  const partnerToken = getSavedPartnerToken()
+  if (partnerToken) return <Navigate to={`/p/${partnerToken}`} replace />
   return children
 }

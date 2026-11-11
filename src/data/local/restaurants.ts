@@ -19,7 +19,9 @@ function matches(r: Restaurant, f?: RestaurantFilters): boolean {
   if (!f) return true
   if (f.neighborhoods?.length && !f.neighborhoods.includes(r.neighborhood)) return false
   if (f.cuisines?.length && !f.cuisines.includes(r.cuisine)) return false
-  if (f.priceLevels?.length && !f.priceLevels.includes(r.priceLevel)) return false
+  // Places with an unknown price stay visible: we'd rather over-include than hide a new opening.
+  if (f.priceLevels?.length && r.priceLevel !== null && !f.priceLevels.includes(r.priceLevel))
+    return false
   if (f.tags?.length && !f.tags.some((t) => r.tags.includes(t))) return false
   return true
 }
@@ -71,9 +73,9 @@ export class LocalRestaurantProvider implements RestaurantProvider, RestaurantSt
       source: 'user',
       createdByCoupleId: coupleId,
       name: input.name.trim(),
-      neighborhood: input.neighborhood.trim(),
-      cuisine: input.cuisine.trim(),
-      priceLevel: input.priceLevel,
+      neighborhood: input.neighborhood?.trim() ?? '',
+      cuisine: input.cuisine?.trim() ?? '',
+      priceLevel: input.priceLevel ?? null,
       tags: input.tags ?? [],
       address: input.address?.trim() ?? '',
       lat: null,

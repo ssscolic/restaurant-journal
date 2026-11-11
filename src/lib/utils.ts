@@ -17,6 +17,8 @@ export function newId(prefix: string): string {
   return `${prefix}_${rand}`
 }
 
-export function priceLabel(level: number): string {
+/** "€", "€€", "€€€", or an empty string when the price is unknown. */
+export function priceLabel(level: number | null): string {
+  if (level === null) return ''
   return '€'.repeat(Math.min(Math.max(level, 1), 3))
 }

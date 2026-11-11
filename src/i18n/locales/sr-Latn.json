@@ -54,11 +54,83 @@
     "reset": "Obriši demo podatke",
     "resetConfirm": "Ovo briše nalog, par i liste na ovom uređaju. Nastaviti?"
   },
-  "placeholder": {
-    "list": {
-      "title": "Lista želja",
-      "body": "Ovde će stajati vaša zajednička lista mesta."
+  "list": {
+    "title": "Želimo da probamo",
+    "count_one": "{{count}} mesto",
+    "count_few": "{{count}} mesta",
+    "count_other": "{{count}} mesta",
+    "add": "Dodaj mesto",
+    "emptyTitle": "Vaša lista je prazna",
+    "emptyBody": "Sačuvajte mesta koja biste voleli da probate. Našli ste nešto na Instagramu? Nalepite link i gotovo.",
+    "addedBy": "Dodato: {{name}}",
+    "yourFind": "Vaše otkriće",
+    "remove": "Ukloni",
+    "removeConfirm": "Ukloniti {{name}} sa liste?",
+    "note": {
+      "label": "Beleška",
+      "placeholder": "npr. videli na @nekinalog, poznat po bureku",
+      "add": "+ Dodaj belešku"
     },
+    "source": {
+      "instagram": "Otvori Instagram",
+      "google-maps": "Otvori na mapi",
+      "other": "Otvori link"
+    }
+  },
+  "add": {
+    "title": "Dodaj mesto",
+    "done": "Gotovo",
+    "tabSearch": "Pretraga",
+    "tabManual": "Link ili novo mesto",
+    "searchLabel": "Pretraži restorane",
+    "searchPlaceholder": "Ime, kraj ili vrsta kuhinje",
+    "results": "Rezultati pretrage",
+    "noResults": "Ništa ne odgovara upitu „{{query}}”.",
+    "onList": "Na vašoj listi",
+    "addBtn": "Dodaj",
+    "addNamed": "Dodaj {{name}} na listu",
+    "cantFind": "Ne možete da ga nađete? Možda je nov. Dodajte ga sami.",
+    "addYourself": "Dodaj sami",
+    "linkLabel": "Instagram ili Google Maps link (nije obavezno)",
+    "linkHint": "Nalepite link da zapamtite gde ste ga videli. Ime upisujete sami.",
+    "linkInvalid": "Ovo ne izgleda kao veb link.",
+    "detected": {
+      "instagram": "Prepoznat Instagram link",
+      "instagramHandle": "Prepoznat Instagram link: @{{handle}}",
+      "google-maps": "Prepoznat Google Maps link",
+      "other": "Link je sačuvan kao izvor"
+    },
+    "sawOn": "Videli na @{{handle}}",
+    "name": "Ime restorana",
+    "nameRequired": "Unesite ime restorana.",
+    "alreadyKnown": "{{name}} je već u našoj bazi ({{where}}).",
+    "useThis": "Koristi ovaj",
+    "neighborhood": "Kraj",
+    "cuisine": "Kuhinja",
+    "price": "Cena",
+    "optional": "nije obavezno",
+    "note": "Beleška",
+    "submit": "Dodaj na našu listu"
+  },
+  "invite": {
+    "title": "Pozovite partnera: {{partner}}",
+    "body": "Pošaljite ovaj link jednom. To je lični ključ za {{partner}}: bez instalacije i bez naloga.",
+    "linkLabel": "Lični link za {{partner}}",
+    "copy": "Kopiraj link",
+    "copied": "Kopirano",
+    "copiedNote": "Link je kopiran. Pošaljite ga partneru.",
+    "share": "Podeli",
+    "shareText": "Pridruži mi se na {{appName}} da izaberemo gde ćemo jesti.",
+    "demoNote": "Demo režim: ovaj link radi samo u ovom pregledaču dok se ne poveže backend."
+  },
+  "partner": {
+    "invitedBy": "Zdravo, {{name}}! Ovo je vaša zajednička lista mesta za probu, koju s vama deli {{owner}}.",
+    "notYou": "Niste {{name}}? Prijavite se",
+    "invalidTitle": "Ovaj link ne radi",
+    "invalidBody": "Zamolite partnera da vam ponovo pošalje link.",
+    "haveAccount": "Imam nalog"
+  },
+  "placeholder": {
     "decide": {
       "title": "Odluči za večeras",
       "body": "Sesija „Tajna trojka” stiže u narednoj fazi."

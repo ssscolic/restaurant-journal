@@ -20,7 +20,8 @@ export interface Restaurant {
   name: string
   neighborhood: string
   cuisine: string
-  priceLevel: PriceLevel
+  /** Null when unknown (e.g. a place saved from a link). */
+  priceLevel: PriceLevel | null
   tags: string[]
   address: string
   lat: number | null
@@ -31,9 +32,9 @@ export interface Restaurant {
 
 export interface NewRestaurant {
   name: string
-  neighborhood: string
-  cuisine: string
-  priceLevel: PriceLevel
+  neighborhood?: string
+  cuisine?: string
+  priceLevel?: PriceLevel | null
   tags?: string[]
   address?: string
   mapsUrl?: string | null
@@ -74,6 +75,36 @@ export interface Couple {
 
 export interface NewCouple {
   ownerId: string
+  ownerName: string
+  partnerName: string
+}
+
+/** Who is acting: the account owner, or the partner using their personal link. */
+export type Actor = 'owner' | 'partner'
+
+export interface WishlistItem {
+  id: string
+  coupleId: string
+  restaurantId: string
+  /** Short free-text note ("saw on @someaccount, known for the burek"). */
+  note: string
+  /** The Instagram / Google Maps / other link the place was saved from. */
+  sourceUrl: string | null
+  addedBy: Actor
+  createdAt: string
+}
+
+export interface NewWishlistItem {
+  coupleId: string
+  restaurantId: string
+  note?: string
+  sourceUrl?: string | null
+  addedBy: Actor
+}
+
+/** What the partner's link reveals: just enough to show and edit the shared list. */
+export interface PartnerContext {
+  coupleId: string
   ownerName: string
   partnerName: string
 }

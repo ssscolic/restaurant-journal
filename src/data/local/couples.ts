@@ -16,6 +16,11 @@ export class LocalCoupleRepository implements CoupleRepository {
     return this.all()[ownerId] ?? null
   }
 
+  /** Local-only helper used to resolve partner invites. */
+  async getById(coupleId: string): Promise<Couple | null> {
+    return Object.values(this.all()).find((c) => c.id === coupleId) ?? null
+  }
+
   async create(input: NewCouple): Promise<Couple> {
     const couple: Couple = {
       id: newId('couple'),
