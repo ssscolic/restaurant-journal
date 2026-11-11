@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, Outlet, useNavigate, useParams } from 'react-router-dom'
+import { Link, NavLink, Outlet, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { brand } from '@/config/brand'
 import type { PartnerContext } from '@/domain/types'
@@ -43,6 +43,7 @@ export function PartnerGate() {
         partnerName: ctx.partnerName,
         listPath: `/p/${token}`,
         addPath: `/p/${token}/add`,
+        decidePath: `/p/${token}/decide`,
       },
     [ctx, token],
   )
@@ -81,10 +82,10 @@ export function PartnerGate() {
             {t('partner.invitedBy', { name: ctx.partnerName, owner: ctx.ownerName })}
           </p>
         </header>
-        <main className="flex-1 px-5 pb-12">
+        <main className="flex-1 px-5 pb-6">
           <Outlet />
         </main>
-        <footer className="px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] text-center">
+        <footer className="px-5 pb-28 text-center">
           <button
             type="button"
             onClick={() => {
@@ -96,6 +97,28 @@ export function PartnerGate() {
             {t('partner.notYou', { name: ctx.partnerName })}
           </button>
         </footer>
+        <nav
+          aria-label="Main"
+          className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-md justify-around border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+        >
+          {[
+            { to: `/p/${token}`, label: t('nav.list'), end: true },
+            { to: `/p/${token}/decide`, label: t('nav.decide'), end: false },
+          ].map(({ to, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) =>
+                `flex min-h-16 flex-1 items-center justify-center px-1 text-base font-medium ${
+                  isActive ? 'text-clay' : 'text-muted'
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </ListScopeProvider>
   )

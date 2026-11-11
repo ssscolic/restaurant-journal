@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { brand } from '@/config/brand'
+import { ActiveSessionCard } from '@/features/decide/ActiveSessionCard'
 import { InviteCard } from '@/features/partner/InviteCard'
 import { useServices } from '@/hooks/services'
 import { useSession } from '@/hooks/session'
@@ -25,6 +26,8 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-6 pt-4">
       <h1 className="text-3xl">{t('home.greeting', { name: couple.ownerName })}</h1>
+
+      <ActiveSessionCard />
 
       <section className="flex flex-col gap-4 rounded-3xl border border-line bg-white p-6">
         <h2 className="text-xl">{t('home.emptyTitle')}</h2>

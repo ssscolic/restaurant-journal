@@ -3,8 +3,8 @@ import { Outlet } from 'react-router-dom'
 import { useSession } from '@/hooks/session'
 import { ListScopeProvider, type ListScope } from './scope'
 
-/** Gives the shared-list screens an owner-scoped context. Mounted under the signed-in shell. */
-export function OwnerListScope() {
+/** Gives the shared screens (list, decide) an owner-scoped context. Mounted under the signed-in routes. */
+export function OwnerScope() {
   const { couple } = useSession()
   const scope = useMemo<ListScope | null>(
     () =>
@@ -15,6 +15,7 @@ export function OwnerListScope() {
         partnerName: couple.partner.displayName,
         listPath: '/list',
         addPath: '/list/add',
+        decidePath: '/decide',
       },
     [couple],
   )

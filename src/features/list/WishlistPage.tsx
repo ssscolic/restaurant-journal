@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { ActiveSessionCard } from '@/features/decide/ActiveSessionCard'
 import { useServices } from '@/hooks/services'
 import { nameOf, useListScope } from './scope'
 import { useWishlist } from './useWishlist'
@@ -13,6 +14,9 @@ export default function WishlistPage() {
 
   return (
     <div className="flex flex-col gap-5 pt-4">
+      {/* The partner's link opens here, so a session the owner just started is surfaced first. */}
+      {scope.actor === 'partner' ? <ActiveSessionCard /> : null}
+
       <div className="flex items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl">{t('list.title')}</h1>

@@ -130,11 +130,131 @@
     "invalidBody": "Zamolite partnera da vam ponovo pošalje link.",
     "haveAccount": "Imam nalog"
   },
-  "placeholder": {
-    "decide": {
-      "title": "Odluči za večeras",
-      "body": "Sesija „Tajna trojka” stiže u narednoj fazi."
+  "decide": {
+    "title": "Odluči za večeras",
+    "start": "Pokreni sesiju",
+    "matchCount_one": "{{count}} mesto odgovara",
+    "matchCount_few": "{{count}} mesta odgovaraju",
+    "matchCount_other": "{{count}} mesta odgovara",
+    "tooFew": "Manje od {{min}} mesta odgovara. Olabavite neki filter da biste počeli.",
+    "setup": {
+      "subtitle": "Izaberite raspoloženje, pa svako od vas krišom bira do 3 mesta. Otkrivamo samo ono što ste oboje izabrali."
     },
+    "filters": {
+      "mood": "Raspoloženje",
+      "moods": { "light": "Lagano", "hearty": "Obilno", "new": "Nešto novo" },
+      "budget": "Budžet",
+      "area": "Kraj",
+      "anyHint": "Ostavite prazno za bilo koji deo grada.",
+      "more": "Još filtera",
+      "cuisine": "Kuhinja",
+      "distance": "Udaljenost od mene",
+      "anywhere": "Bilo gde",
+      "nearMe": "{{km}} km",
+      "locating": "Tražimo vašu lokaciju…",
+      "locationDenied": "Nismo uspeli da dobijemo lokaciju. Izaberite kraj."
+    },
+    "active": {
+      "title": "Sesija u toku",
+      "yourTurn": "Vaš red da birate",
+      "waiting": "Čekamo: {{name}}",
+      "reveal": "Oboje ste birali. Pogledajte rezultat",
+      "fallback": "Nema poklapanja. Vreme je za izbor",
+      "continue": "Nastavi"
+    },
+    "partnerEmpty": {
+      "title": "Trenutno nema o čemu da se glasa",
+      "body": "Kada {{owner}} pokrene sesiju, pojaviće se ovde sama od sebe."
+    }
+  },
+  "session": {
+    "notFound": "Nismo pronašli ovu sesiju.",
+    "toDecide": "Pokreni novu",
+    "cancel": "Otkaži sesiju",
+    "cancelConfirm": "Otkazati ovu sesiju za oboje?"
+  },
+  "pick": {
+    "title": "Izaberite do {{max}}",
+    "body": "{{name}} ne vidi vaše izbore. Otkrivaju se samo mesta koja ste oboje izabrali.",
+    "rankHint": "Dodirujte redom: prvi izbor vredi najviše.",
+    "count": "Izabrano {{count}} od {{max}}",
+    "full": "To je {{max}}. Dodirnite neko da biste ga zamenili.",
+    "lockIn": "Zaključaj moje izbore",
+    "onList": "Na vašoj listi",
+    "pickNumber": "Izbor broj {{n}}"
+  },
+  "wait": {
+    "title": "Zaključali ste izbor",
+    "waitingFor": "Čekamo da {{name}} izabere…",
+    "shareTitle": "Pošaljite link: {{name}}",
+    "shareBody": "Otvara se pravo na glasanje. Bez instalacije i bez naloga.",
+    "linkLabel": "Link sesije za {{name}}",
+    "shareText": "Izaberi sa mnom gde večeras jedemo.",
+    "handOver": "Osoba {{name}} je pored mene: predaj telefon",
+    "handBack": "Vratite telefon osobi {{name}}"
+  },
+  "handover": {
+    "title": "Predajte telefon osobi {{name}}",
+    "body": "Vaši izbori su sakriveni. Bez virkanja!",
+    "confirm": "Ja sam {{name}}"
+  },
+  "reveal": {
+    "titleOne": "Oboje ste izabrali: {{name}}",
+    "titleMany": "Oboje ste izabrali {{count}} mesta",
+    "bestFirst": "Najbolje poklapanje je prvo. Dodirnite drugo da ga izaberete.",
+    "best": "Najbolje poklapanje",
+    "tie": "Izjednačeno je za prvo mesto. Da izaberemo umesto vas?",
+    "draw": "Izaberi za nas",
+    "go": "Idemo u: {{name}}"
+  },
+  "veto": {
+    "action": "Veto (preostao 1 ove nedelje)",
+    "used": "Veto je iskorišćen ove nedelje",
+    "label": "{{who}}: veto za {{place}}",
+    "hint": "Svako od vas može da stavi jedan veto nedeljno."
+  },
+  "fallback": {
+    "title": "Ovog puta nema poklapanja",
+    "chooserBody": "Ispod su predlozi koje daje {{proposer}}. Izaberite jedan.",
+    "proposerBody": "Osoba {{chooser}} bira među vašim predlozima.",
+    "choose": "Idemo u: {{name}}"
+  },
+  "decided": {
+    "title": "Odlučeno je!",
+    "via": {
+      "overlap": "Oboje ste ga izabrali.",
+      "draw": "Izvučeno iz izjednačenja.",
+      "fallback": "Izabrano među predlozima koje daje {{proposer}}."
+    },
+    "openMaps": "Otvori na mapi",
+    "back": "Nazad"
+  },
+  "ended": {
+    "title": "Ovog puta bez odluke",
+    "reason": {
+      "expired": "Sesiji je istekao rok.",
+      "no_options": "Svaka opcija je stavljena pod veto.",
+      "cancelled": "Sesija je otkazana."
+    },
+    "startNew": "Pokreni novu sesiju",
+    "askOwner": "Zamolite osobu {{owner}} da pokrene novu."
+  },
+  "errors": {
+    "expired": "Ovoj sesiji je istekao rok.",
+    "wrong_phase": "To više nije moguće: sesija je odmakla.",
+    "no_picks": "Izaberite bar jedno mesto.",
+    "too_many_picks": "Možete izabrati do 3 mesta.",
+    "duplicate": "Mesto se može izabrati samo jednom.",
+    "not_in_candidates": "To mesto nije deo ove sesije.",
+    "already_submitted": "Već ste zaključali svoje izbore.",
+    "not_in_options": "To mesto više nije opcija.",
+    "not_allowed": "To ne možete da uradite u ovoj sesiji.",
+    "veto_used": "Već ste iskoristili veto za ovu nedelju.",
+    "no_tie": "Nema izjednačenja za rešavanje.",
+    "no_candidates": "Nema mesta za izbor.",
+    "unknown": "Nešto nije u redu. Pokušajte ponovo."
+  },
+  "placeholder": {
     "guide": {
       "title": "Moj grad",
       "body": "Vaš vodič za deljenje biće napravljen od mesta u koja biste se vratili."

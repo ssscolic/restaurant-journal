@@ -129,11 +129,130 @@
     "invalidBody": "Ask your partner to send you the link again.",
     "haveAccount": "I have an account"
   },
-  "placeholder": {
-    "decide": {
-      "title": "Decide for tonight",
-      "body": "The Secret 3 session arrives in the next phase."
+  "decide": {
+    "title": "Decide for tonight",
+    "start": "Start session",
+    "matchCount_one": "{{count}} place matches",
+    "matchCount_other": "{{count}} places match",
+    "tooFew": "Fewer than {{min}} places match. Loosen a filter to start.",
+    "setup": {
+      "subtitle": "Set the mood, then each of you secretly picks up to 3. We only reveal what you both chose."
     },
+    "filters": {
+      "mood": "Mood",
+      "moods": { "light": "Light", "hearty": "Hearty", "new": "Something new" },
+      "budget": "Budget",
+      "area": "Area",
+      "anyHint": "Leave empty for anywhere in town.",
+      "more": "More filters",
+      "cuisine": "Cuisine",
+      "distance": "Distance from me",
+      "anywhere": "Anywhere",
+      "nearMe": "{{km}} km",
+      "locating": "Finding your location…",
+      "locationDenied": "We couldn't get your location. Pick an area instead."
+    },
+    "active": {
+      "title": "Session in progress",
+      "yourTurn": "Your turn to pick",
+      "waiting": "Waiting for {{name}}",
+      "reveal": "Both picked. See the result",
+      "fallback": "No overlap. Time to choose",
+      "continue": "Continue"
+    },
+    "partnerEmpty": {
+      "title": "Nothing to vote on right now",
+      "body": "When {{owner}} starts a session, it shows up here by itself."
+    }
+  },
+  "session": {
+    "notFound": "We couldn't find this session.",
+    "toDecide": "Start a new one",
+    "cancel": "Cancel session",
+    "cancelConfirm": "Cancel this session for both of you?"
+  },
+  "pick": {
+    "title": "Pick up to {{max}}",
+    "body": "{{name}} can't see your picks. Only places you both pick get revealed.",
+    "rankHint": "Tap in order: your first pick counts most.",
+    "count": "{{count}} of {{max}} picked",
+    "full": "That's {{max}}. Tap one to swap it out.",
+    "lockIn": "Lock in my picks",
+    "onList": "On your list",
+    "pickNumber": "Pick number {{n}}"
+  },
+  "wait": {
+    "title": "You're locked in",
+    "waitingFor": "Waiting for {{name}} to pick…",
+    "shareTitle": "Send {{name}} the link",
+    "shareBody": "It opens straight to voting. Nothing to install, no account.",
+    "linkLabel": "Session link for {{name}}",
+    "shareText": "Pick where we eat tonight with me.",
+    "handOver": "{{name}} is next to me: hand over the phone",
+    "handBack": "Hand the phone back to {{name}}"
+  },
+  "handover": {
+    "title": "Pass the phone to {{name}}",
+    "body": "Your picks are hidden. No peeking!",
+    "confirm": "I'm {{name}}"
+  },
+  "reveal": {
+    "titleOne": "You both picked {{name}}",
+    "titleMany": "You both picked {{count}} places",
+    "bestFirst": "Best match first. Tap one to choose it instead.",
+    "best": "Best match",
+    "tie": "It's a tie for first place. Want us to pick one for you?",
+    "draw": "Pick for us",
+    "go": "Let's go to {{name}}"
+  },
+  "veto": {
+    "action": "Veto (1 left this week)",
+    "used": "Veto used this week",
+    "label": "{{who}}: veto {{place}}",
+    "hint": "Each of you can veto one place a week."
+  },
+  "fallback": {
+    "title": "No overlap this time",
+    "chooserBody": "{{proposer}}'s picks are below. Choose one.",
+    "proposerBody": "{{chooser}} is choosing from your picks.",
+    "choose": "Go to {{name}}"
+  },
+  "decided": {
+    "title": "It's decided!",
+    "via": {
+      "overlap": "You both picked it.",
+      "draw": "Drawn from a tie.",
+      "fallback": "{{chooser}} chose from {{proposer}}'s picks."
+    },
+    "openMaps": "Open in Maps",
+    "back": "Back"
+  },
+  "ended": {
+    "title": "No decision this time",
+    "reason": {
+      "expired": "This session timed out.",
+      "no_options": "Every option was vetoed.",
+      "cancelled": "This session was cancelled."
+    },
+    "startNew": "Start a new session",
+    "askOwner": "Ask {{owner}} to start a new one."
+  },
+  "errors": {
+    "expired": "This session has timed out.",
+    "wrong_phase": "That's no longer possible: the session has moved on.",
+    "no_picks": "Pick at least one place.",
+    "too_many_picks": "You can pick up to 3 places.",
+    "duplicate": "A place can only be picked once.",
+    "not_in_candidates": "That place isn't part of this session.",
+    "already_submitted": "You've already locked in your picks.",
+    "not_in_options": "That place isn't an option any more.",
+    "not_allowed": "That isn't yours to do in this session.",
+    "veto_used": "You've already used this week's veto.",
+    "no_tie": "There's no tie to break.",
+    "no_candidates": "No places to choose from.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "placeholder": {
     "guide": {
       "title": "My {{city}}",
       "body": "Your shareable city guide will be built from the places you'd go back to."

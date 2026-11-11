@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 /** Stand-in for screens that arrive in later phases. */
-export default function Placeholder({ section }: { section: 'decide' | 'guide' }) {
+export default function Placeholder({ section }: { section: 'guide' }) {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-3 pt-4">

@@ -11,6 +11,12 @@ import type {
   User,
   WishlistItem,
 } from '@/domain/types'
+import type {
+  DecisionSession,
+  Participant,
+  SessionFilters,
+  SessionView,
+} from '@/lib/decision/types'
 
 /**
  * Ports: what the UI needs from "the backend". The app only talks to these
@@ -73,6 +79,36 @@ export interface PartnerAccess {
   resolve(token: string): Promise<PartnerContext | null>
 }
 
+/**
+ * Decision sessions. Every call is made *as* a participant and returns only
+ * what that person may see (see `SessionView`): the other person's picks never
+ * leave the repository. The Supabase version enforces the same on the server.
+ * Rule violations reject with a `DecisionError`.
+ */
+export interface SessionRepository {
+  /** Starts a session as the owner. Any session still open for the couple is cancelled. */
+  create(input: {
+    coupleId: string
+    filters: SessionFilters
+    candidateIds: string[]
+  }): Promise<SessionView>
+  getView(sessionId: string, viewer: Participant): Promise<SessionView | null>
+  /** The couple's open session, if any. */
+  getActive(coupleId: string, viewer: Participant): Promise<SessionView | null>
+  submitPicks(sessionId: string, viewer: Participant, restaurantIds: string[]): Promise<SessionView>
+  /** Either person says "let's go" to a matched place. */
+  confirm(sessionId: string, viewer: Participant, restaurantId: string): Promise<SessionView>
+  /** Random pick among tied best matches. */
+  draw(sessionId: string, viewer: Participant): Promise<SessionView>
+  chooseFallback(sessionId: string, viewer: Participant, restaurantId: string): Promise<SessionView>
+  veto(sessionId: string, viewer: Participant, restaurantId: string): Promise<SessionView>
+  cancel(sessionId: string, viewer: Participant): Promise<SessionView>
+  /** Records that the partner opened the session. Counts once per session. */
+  markPartnerJoined(sessionId: string, via: 'link' | 'device'): Promise<void>
+  /** Every session the couple has had, newest first. Used by check-ins later. */
+  listForCouple(coupleId: string): Promise<DecisionSession[]>
+}
+
 export interface EventTracker {
   track(event: Omit<AppEvent, 'createdAt'>): void
 }
@@ -83,6 +119,7 @@ export interface Services {
   restaurants: RestaurantProvider & RestaurantStore
   wishlist: WishlistRepository
   partners: PartnerAccess
+  sessions: SessionRepository
   events: EventTracker
   /** Local mode only: wipes demo data. Absent on the real backend. */
   resetDemoData?: () => void

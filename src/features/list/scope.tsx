@@ -13,6 +13,8 @@ export interface ListScope {
   partnerName: string
   listPath: string
   addPath: string
+  /** Where decision sessions live: `/decide` for the owner, `/p/<token>/decide` for the partner. */
+  decidePath: string
 }
 
 const ListScopeContext = createContext<ListScope | null>(null)

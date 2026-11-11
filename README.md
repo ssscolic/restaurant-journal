@@ -51,8 +51,25 @@ Edit `src/data/seed/restaurants.seed.json` (same fields, `price` 1-3, unique nam
 - The partner gets a personal link (`/p/<token>`) from the Home screen. It opens their view of the same list with no account. The device remembers the link, so a returning partner lands straight on it.
 - Link parsing lives in `src/lib/links.ts`; the list screens are in `src/features/list/` and are shared by owner and partner through a `ListScope` context.
 
+## Decision session, "Secret 3" (Phase 3)
+
+`/decide` sets the filters (mood, budget, area, cuisine, distance), then both people secretly pick up to 3 of 12 offered places. Only the overlap is revealed. The partner can vote from their personal link (`/p/<token>/decide`, which also shows a banner when a session is open) or on the same phone via "hand over the phone".
+
+The rules (tunable in `src/config/decision.ts`):
+
+- **Candidates:** the couple's want-to-try places rank first, then the curated list; filters always apply. Fewer than 3 matches blocks starting.
+- **Picks:** 1 to 3, in tap order (first pick counts most), locked once submitted.
+- **Reveal:** places both picked, best combined rank first. One tap confirms. A tie at the top offers a random draw.
+- **No overlap:** the owner's picks are offered and the partner chooses one (`fallbackProposer` per session, owner by default).
+- **Veto:** one per person per Monday-to-Sunday week (Belgrade time), across sessions. It strikes a matched place (or a fallback proposal). If nothing matched is left it falls back; if nothing is left to choose the session ends without a decision.
+- **Expiry:** an unfinished session closes after 12 hours. Starting a new session cancels an open one.
+- **Privacy:** the repository returns a per-person `SessionView` that never contains the other person's picks, only the overlap or the proposer's picks. The Supabase version must enforce the same on the server.
+
+Code: the rules are pure functions in `src/lib/decision/` (`engine.ts`, `candidates.ts`, `week.ts`) with no storage or UI. `src/data/local/sessions.ts` applies them and records analytics events (`session_started`, `partner_joined`, `overlap_found`, `session_decided`). Screens are in `src/features/decide/`.
+
 ## Known limits of the front-end-only build
 
 - Sign-in is a local stand-in; Google/Apple sign-in are disabled until the backend exists.
 - The partner link only works in the browser that created it, because tokens and lists live in that browser's localStorage. A partner on another device needs the Supabase backend. The `PartnerAccess` interface in `src/data/ports.ts` is where that swaps in.
-- The decision session will use a pass-the-phone mode behind the same interfaces until Supabase is connected.
+- The session link, like the partner link, only works in the browser that created it. Until Supabase is connected, use "hand over the phone" for two people on one device.
+- "Would go back" places and the monthly budget boost feed candidate ranking, but check-ins (Phase 4) don't exist yet, so those inputs are empty for now.
