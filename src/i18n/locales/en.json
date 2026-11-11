@@ -1,0 +1,71 @@
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "comingSoon": "Coming in a later phase"
+  },
+  "welcome": {
+    "title": "Where should we eat tonight?",
+    "subtitle": "Decide together in under a minute, remember where you've been, and share your {{city}}.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "continueEmail": "Continue with email",
+    "google": "Continue with Google",
+    "apple": "Continue with Apple",
+    "socialLater": "Google sign-in switches on when the backend is connected.",
+    "demoNote": "Demo mode: your data stays on this device until the backend is connected.",
+    "emailInvalid": "Please enter a valid email address."
+  },
+  "onboarding": {
+    "title": "Let's set your table",
+    "subtitle": "Two names is all we need. Your partner doesn't have to install or sign up for anything.",
+    "yourName": "Your name",
+    "partnerName": "Your partner's name",
+    "start": "Start",
+    "required": "Please fill in both names."
+  },
+  "nav": {
+    "home": "Home",
+    "list": "Want to try",
+    "decide": "Decide",
+    "guide": "My {{city}}",
+    "settings": "Settings"
+  },
+  "home": {
+    "greeting": "Hi {{name}}",
+    "emptyTitle": "Nothing planned yet",
+    "emptyBody": "Start a session for tonight. {{partner}} votes from a link, with nothing to install.",
+    "startSession": "Decide for tonight",
+    "addPlace": "Add a place to try",
+    "catalogue": "{{count}} {{city}} restaurants ready to browse"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "english": "English",
+    "serbian": "Srpski (latinica)",
+    "account": "Signed in as {{email}}",
+    "signOut": "Sign out",
+    "demoData": "Demo data",
+    "demoDataBody": "Everything is stored in this browser while we build the front end.",
+    "reset": "Reset demo data",
+    "resetConfirm": "This clears your account, couple and lists on this device. Continue?"
+  },
+  "placeholder": {
+    "list": {
+      "title": "Want-to-try list",
+      "body": "Your shared list of places will live here."
+    },
+    "decide": {
+      "title": "Decide for tonight",
+      "body": "The Secret 3 session arrives in the next phase."
+    },
+    "guide": {
+      "title": "My {{city}}",
+      "body": "Your shareable city guide will be built from the places you'd go back to."
+    }
+  }
+}

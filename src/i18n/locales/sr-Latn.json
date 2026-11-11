@@ -1,0 +1,71 @@
+{
+  "common": {
+    "continue": "Nastavi",
+    "back": "Nazad",
+    "save": "Sačuvaj",
+    "cancel": "Otkaži",
+    "loading": "Učitavanje…",
+    "comingSoon": "Stiže u narednoj fazi"
+  },
+  "welcome": {
+    "title": "Gde ćemo večeras da jedemo?",
+    "subtitle": "Odlučite zajedno za manje od minuta, zapamtite gde ste bili i podelite svoj grad: {{city}}.",
+    "emailLabel": "Imejl",
+    "emailPlaceholder": "ti@primer.com",
+    "continueEmail": "Nastavi sa imejlom",
+    "google": "Nastavi sa Google-om",
+    "apple": "Nastavi sa Apple-om",
+    "socialLater": "Google prijava se uključuje kada se poveže backend.",
+    "demoNote": "Demo režim: podaci ostaju na ovom uređaju dok se ne poveže backend.",
+    "emailInvalid": "Unesite ispravnu imejl adresu."
+  },
+  "onboarding": {
+    "title": "Postavimo vaš sto",
+    "subtitle": "Dovoljna su dva imena. Partner ne mora ništa da instalira niti da se registruje.",
+    "yourName": "Vaše ime",
+    "partnerName": "Ime partnera",
+    "start": "Počni",
+    "required": "Unesite oba imena."
+  },
+  "nav": {
+    "home": "Početna",
+    "list": "Želimo da probamo",
+    "decide": "Odluči",
+    "guide": "Moj grad",
+    "settings": "Podešavanja"
+  },
+  "home": {
+    "greeting": "Zdravo, {{name}}",
+    "emptyTitle": "Još ništa nije dogovoreno",
+    "emptyBody": "Pokrenite sesiju za večeras. {{partner}} glasa preko linka, bez instalacije.",
+    "startSession": "Odluči za večeras",
+    "addPlace": "Dodaj mesto koje želimo da probamo",
+    "catalogue": "{{count}} restorana u gradu {{city}} spremno za pregled"
+  },
+  "settings": {
+    "title": "Podešavanja",
+    "language": "Jezik",
+    "english": "English",
+    "serbian": "Srpski (latinica)",
+    "account": "Prijavljeni ste kao {{email}}",
+    "signOut": "Odjavi se",
+    "demoData": "Demo podaci",
+    "demoDataBody": "Sve se čuva u ovom pregledaču dok gradimo front end.",
+    "reset": "Obriši demo podatke",
+    "resetConfirm": "Ovo briše nalog, par i liste na ovom uređaju. Nastaviti?"
+  },
+  "placeholder": {
+    "list": {
+      "title": "Lista želja",
+      "body": "Ovde će stajati vaša zajednička lista mesta."
+    },
+    "decide": {
+      "title": "Odluči za večeras",
+      "body": "Sesija „Tajna trojka” stiže u narednoj fazi."
+    },
+    "guide": {
+      "title": "Moj grad",
+      "body": "Vaš vodič za deljenje biće napravljen od mesta u koja biste se vratili."
+    }
+  }
+}
