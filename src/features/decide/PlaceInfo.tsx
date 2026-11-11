@@ -1,4 +1,5 @@
 import type { Restaurant } from '@/domain/types'
+import { mapsSearchUrl } from '@/lib/links'
 import { priceLabel } from '@/lib/utils'
 
 export const placeMeta = (r: Restaurant): string =>
@@ -6,9 +7,7 @@ export const placeMeta = (r: Restaurant): string =>
 
 /** A link that opens the place in Google Maps: the saved link if there is one, otherwise a search. */
 export function mapsUrl(r: Restaurant): string {
-  if (r.mapsUrl) return r.mapsUrl
-  const query = [r.name, r.address, 'Beograd'].filter(Boolean).join(', ')
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+  return r.mapsUrl ?? mapsSearchUrl(r.name, r.address)
 }
 
 export function PlaceInfo({ place }: { place: Restaurant | undefined }) {

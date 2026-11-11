@@ -4,7 +4,10 @@ import type {
   CheckIn,
   CheckInPatch,
   Couple,
+  Guide,
+  GuidePatch,
   NewCheckIn,
+  PublicGuide,
   NewCouple,
   NewRestaurant,
   NewWishlistItem,
@@ -125,6 +128,26 @@ export interface CheckInRepository {
   update(checkInId: string, patch: CheckInPatch): Promise<CheckIn>
 }
 
+/**
+ * The shareable city guide. The public methods (`getPublicBySlug`,
+ * `recordView`) must work for anyone with the link and no account, and must
+ * return only the `PublicGuide` shape. The Supabase version should do this
+ * through a server function that never exposes the underlying tables.
+ */
+export interface GuideRepository {
+  /** The couple's guide settings, created (private) on first use. */
+  getForCouple(coupleId: string): Promise<Guide>
+  update(coupleId: string, patch: GuidePatch): Promise<Guide>
+  /** Issues a new link; the old one stops working. */
+  regenerateSlug(coupleId: string): Promise<Guide>
+  /** What the guide would show, for the owner's preview. Works while sharing is off. */
+  preview(coupleId: string): Promise<PublicGuide>
+  /** Null unless sharing is on and the link is current. */
+  getPublicBySlug(slug: string): Promise<PublicGuide | null>
+  /** Counts a visit to the public page (analytics). No-op for unknown or private guides. */
+  recordView(slug: string): Promise<void>
+}
+
 export interface EventTracker {
   track(event: Omit<AppEvent, 'createdAt'>): void
 }
@@ -137,6 +160,7 @@ export interface Services {
   partners: PartnerAccess
   sessions: SessionRepository
   checkIns: CheckInRepository
+  guides: GuideRepository
   events: EventTracker
   /** Local mode only: wipes demo data. Absent on the real backend. */
   resetDemoData?: () => void

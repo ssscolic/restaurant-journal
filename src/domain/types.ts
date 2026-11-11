@@ -144,6 +144,54 @@ export type CheckInPatch = Partial<
   Pick<CheckIn, 'verdict' | 'dishNotes' | 'amountSpent' | 'occasionTags'>
 >
 
+/** The couple's shareable city guide settings. One per couple. */
+export interface Guide {
+  coupleId: string
+  /** Random and unguessable. Part of the public link: /g/<slug>. */
+  slug: string
+  /** Null shows the default title ("My Belgrade") in the viewer's language. */
+  title: string | null
+  /** Nobody can open the public page until the owner turns sharing on. */
+  isPublic: boolean
+  /** Show notes like "get the lamb neck". Amounts spent are never shown. */
+  showDishNotes: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export type GuidePatch = Partial<Pick<Guide, 'title' | 'isPublic' | 'showDishNotes'>>
+
+/** A place as the public sees it. Contains nothing private: no ids, dates, amounts or names. */
+export interface PublicGuidePlace {
+  /** The restaurant's public slug (not an internal id). */
+  slug: string
+  name: string
+  neighborhood: string
+  cuisine: string
+  priceLevel: PriceLevel | null
+  /** Null when tips are turned off or there are none. */
+  dishNotes: string | null
+  mapsUrl: string
+  instagramUrl: string | null
+}
+
+/** "more" holds favorites that have no occasion tag. */
+export type GuideGroupId = 'parents' | 'impressive' | 'cheap-late' | 'worth-the-wait' | 'more'
+
+export interface PublicGuideGroup {
+  id: GuideGroupId
+  places: PublicGuidePlace[]
+}
+
+/** Everything the public page shows. This is the whole privacy boundary. */
+export interface PublicGuide {
+  title: string | null
+  groups: PublicGuideGroup[]
+  /** Distinct places (a place under two occasions counts once). */
+  placeCount: number
+  showsDishNotes: boolean
+}
+
 /** What the partner's link reveals: just enough to show and edit the shared list. */
 export interface PartnerContext {
   coupleId: string

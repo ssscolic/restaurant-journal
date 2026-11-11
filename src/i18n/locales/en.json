@@ -310,10 +310,47 @@
       "saved": "Saved"
     }
   },
-  "placeholder": {
-    "guide": {
-      "title": "My {{city}}",
-      "body": "Your shareable city guide will be built from the places you'd go back to."
+  "guide": {
+    "defaultTitle": "My Belgrade",
+    "pageTitle": "Your guide",
+    "summary_one": "{{count}} place we love",
+    "summary_other": "{{count}} places we love",
+    "more": "More places we love",
+    "tip": "Our tip",
+    "maps": "Maps",
+    "instagram": "Instagram",
+    "empty": {
+      "title": "Your guide is empty",
+      "body": "Places you'd go back to show up here once you answer a morning-after check-in.",
+      "cta": "Where we've been"
+    },
+    "sharing": {
+      "title": "Share your guide",
+      "toggle": "Anyone with the link can view",
+      "off": "Sharing is off. Turn it on to get a link you can send to visiting friends and family.",
+      "privacy": "Only the places and tips shown in the preview are visible. Your names, what you spent and when you went stay private.",
+      "linkLabel": "Link to your guide",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "share": "Share",
+      "shareText": "My favorite places in Belgrade",
+      "newLink": "Make a new link",
+      "newLinkConfirm": "The old link will stop working. Continue?",
+      "demoNote": "Demo mode: the link only opens in this browser until the backend is connected."
+    },
+    "details": {
+      "title": "Details",
+      "titleLabel": "Guide title",
+      "showTips": "Show our dish tips",
+      "showTipsHint": "Notes like “get the lamb neck”. What you spent is never shown."
+    },
+    "preview": { "title": "Preview" },
+    "public": {
+      "notFoundTitle": "This guide isn't available",
+      "notFoundBody": "The link may have been turned off or replaced. Ask your friend for a new one.",
+      "footer": "Made with {{appName}}",
+      "cta": "Make your own guide",
+      "language": "Language"
     }
   }
 }

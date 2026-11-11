@@ -3,6 +3,7 @@ import { LocalAuthService } from './auth'
 import { LocalCheckInRepository } from './checkins'
 import { LocalCoupleRepository } from './couples'
 import { LocalEventTracker } from './events'
+import { LocalGuideRepository } from './guides'
 import { LocalPartnerAccess } from './partners'
 import { LocalRestaurantProvider } from './restaurants'
 import { LocalSessionRepository, type LocalSessionOptions } from './sessions'
@@ -17,14 +18,17 @@ export function createLocalServices(
   const couples = new LocalCoupleRepository()
   const events = new LocalEventTracker()
   const sessions = new LocalSessionRepository({ events, ...options })
+  const checkIns = new LocalCheckInRepository({ events, now: options.now })
+  const restaurants = new LocalRestaurantProvider()
   return {
     auth,
     couples,
-    restaurants: new LocalRestaurantProvider(),
+    restaurants,
     wishlist: new LocalWishlistRepository(),
     partners: new LocalPartnerAccess(couples),
     sessions,
-    checkIns: new LocalCheckInRepository({ events, now: options.now }),
+    checkIns,
+    guides: new LocalGuideRepository({ checkIns, restaurants, events, now: options.now }),
     events,
     resetDemoData: () => {
       clearAll()

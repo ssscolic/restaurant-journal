@@ -77,9 +77,25 @@ Code: the rules are pure functions in `src/lib/decision/` (`engine.ts`, `candida
 
 Code: due-date and history rules are pure functions in `src/lib/checkin/` and `src/lib/budget.ts`, with tests. Screens are in `src/features/checkin/` and `src/features/budget/`.
 
+## Shareable city guide (Phase 5)
+
+`/guide` (the "My Belgrade" tab) builds a public, read-only page from the places the couple would go back to, grouped by occasion (Parents visiting, Impressive but not stuffy, Cheap and late, Worth the wait; untagged favorites go under "More places we love"). A place appears under every occasion it is tagged with.
+
+- **Sharing is off by default.** Turn it on to get a link of the form `/g/<10 random characters>`. "Make a new link" replaces it and the old one stops working. Turning sharing off closes the page; an unknown, private or replaced link all show the same "not available" page.
+- **Public page:** works without an account, mobile-first, with an EN/SR switch for the visitor. It is marked `noindex` so it stays out of search results.
+- **What's shown:** place name, area, cuisine, price level, Maps (and Instagram, if saved) links, and optionally the couple's dish tip. **Never shown:** what you spent, dates, your names (unless you put them in the title), your notes on the want-to-try list, or any internal id.
+- **Privacy boundary:** `buildPublicGuide` in `src/lib/guide.ts` is the only thing that produces the public data, and its tests check that amounts, dates and ids can't leak. The Supabase version should expose the guide only through a server function returning this same `PublicGuide` shape.
+- **Analytics:** `guide_shared` is recorded when the owner copies or shares the link, and `guide_viewed` once per visit to a public guide. Neither stores personal data.
+
+Link previews (the title and image shown when the link is pasted into a chat) need the page to be rendered on a server, because chat apps read the HTML before any JavaScript runs. This single-page app can't do that, so previews will be generic until the backend step: add a small server or edge function for `/g/:slug` that returns the guide title and an image in `<meta property="og:...">` tags (and a dynamic image for the card).
+
+Code: `src/features/guide/` (owner page, public page, shared `GuideView`), `src/data/local/guides.ts`.
+
 ## Known limits of the front-end-only build
 
 - Sign-in is a local stand-in; Google/Apple sign-in are disabled until the backend exists.
 - The partner link only works in the browser that created it, because tokens and lists live in that browser's localStorage. A partner on another device needs the Supabase backend. The `PartnerAccess` interface in `src/data/ports.ts` is where that swaps in.
 - The session link, like the partner link, only works in the browser that created it. Until Supabase is connected, use "hand over the phone" for two people on one device.
 - The morning-after prompt only appears when someone opens the app (no email or push yet).
+- The public guide link, like the partner link, only opens in the browser that created it, and has no rich link preview (see above).
+- Cuisine names (e.g. "Serbian") and the couple's own tips are shown as entered; only the app's labels are translated.

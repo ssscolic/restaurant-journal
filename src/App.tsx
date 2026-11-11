@@ -7,6 +7,8 @@ import DecideSetup from '@/features/decide/DecideSetup'
 import PartnerDecide from '@/features/decide/PartnerDecide'
 import SessionScreen from '@/features/decide/SessionScreen'
 import AddPlacePage from '@/features/list/AddPlacePage'
+import GuidePage from '@/features/guide/GuidePage'
+import PublicGuidePage from '@/features/guide/PublicGuidePage'
 import { OwnerScope } from '@/features/list/OwnerScope'
 import WishlistPage from '@/features/list/WishlistPage'
 import { PartnerGate } from '@/features/partner/PartnerGate'
@@ -14,7 +16,6 @@ import { ServicesProvider } from '@/hooks/services'
 import { SessionProvider } from '@/hooks/session'
 import Home from '@/pages/Home'
 import Onboarding from '@/pages/Onboarding'
-import Placeholder from '@/pages/Placeholder'
 import Settings from '@/pages/Settings'
 import Welcome from '@/pages/Welcome'
 
@@ -26,6 +27,9 @@ export default function App() {
           <Routes>
             <Route path="/welcome" element={<PublicOnly><Welcome /></PublicOnly>} />
             <Route path="/onboarding" element={<RequireUser><Onboarding /></RequireUser>} />
+
+            {/* The shareable guide: public, read-only, no account. */}
+            <Route path="/g/:slug" element={<PublicGuidePage />} />
 
             {/* Partner: no account, just a personal link. */}
             <Route path="/p/:token" element={<PartnerGate />}>
@@ -46,7 +50,7 @@ export default function App() {
                   <Route path="decide/:sessionId" element={<SessionScreen />} />
                   <Route path="checkin/:sessionId" element={<CheckInPage />} />
                   <Route path="log" element={<LogPage />} />
-                  <Route path="guide" element={<Placeholder section="guide" />} />
+                  <Route path="guide" element={<GuidePage />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>
               </Route>

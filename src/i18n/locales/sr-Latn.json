@@ -9,7 +9,7 @@
   },
   "welcome": {
     "title": "Gde ćemo večeras da jedemo?",
-    "subtitle": "Odlučite zajedno za manje od minuta, zapamtite gde ste bili i podelite svoj grad: {{city}}.",
+    "subtitle": "Odlučite zajedno za manje od minuta, zapamtite gde ste bili i podelite svoj grad: Beograd.",
     "emailLabel": "Imejl",
     "emailPlaceholder": "ti@primer.com",
     "continueEmail": "Nastavi sa imejlom",
@@ -40,7 +40,7 @@
     "emptyBody": "Pokrenite sesiju za večeras. {{partner}} glasa preko linka, bez instalacije.",
     "startSession": "Odluči za večeras",
     "addPlace": "Dodaj mesto koje želimo da probamo",
-    "catalogue": "{{count}} restorana u gradu {{city}} spremno za pregled",
+    "catalogue": "{{count}} restorana u Beogradu spremno za pregled",
     "log": "Gde smo bili"
   },
   "settings": {
@@ -313,10 +313,48 @@
       "saved": "Sačuvano"
     }
   },
-  "placeholder": {
-    "guide": {
-      "title": "Moj grad",
-      "body": "Vaš vodič za deljenje biće napravljen od mesta u koja biste se vratili."
+  "guide": {
+    "defaultTitle": "Moj Beograd",
+    "pageTitle": "Vaš vodič",
+    "summary_one": "{{count}} mesto koje volimo",
+    "summary_few": "{{count}} mesta koja volimo",
+    "summary_other": "{{count}} mesta koja volimo",
+    "more": "Još mesta koja volimo",
+    "tip": "Naš savet",
+    "maps": "Mapa",
+    "instagram": "Instagram",
+    "empty": {
+      "title": "Vaš vodič je prazan",
+      "body": "Mesta u koja biste se vratili pojaviće se ovde kad odgovorite na jutarnje pitanje.",
+      "cta": "Gde smo bili"
+    },
+    "sharing": {
+      "title": "Podelite vodič",
+      "toggle": "Svako ko ima link može da ga vidi",
+      "off": "Deljenje je isključeno. Uključite ga da dobijete link koji možete da pošaljete prijateljima i porodici u poseti.",
+      "privacy": "Vidljiva su samo mesta i saveti iz pregleda. Vaša imena, koliko ste potrošili i kada ste išli ostaju privatni.",
+      "linkLabel": "Link do vašeg vodiča",
+      "copy": "Kopiraj link",
+      "copied": "Kopirano",
+      "share": "Podeli",
+      "shareText": "Moja omiljena mesta u Beogradu",
+      "newLink": "Napravi novi link",
+      "newLinkConfirm": "Stari link će prestati da radi. Nastaviti?",
+      "demoNote": "Demo režim: link se otvara samo u ovom pregledaču dok se ne poveže backend."
+    },
+    "details": {
+      "title": "Detalji",
+      "titleLabel": "Naslov vodiča",
+      "showTips": "Prikaži naše savete o jelima",
+      "showTipsHint": "Beleške poput „uzmite jagnjeći vrat”. Iznos koji ste potrošili se nikada ne prikazuje."
+    },
+    "preview": { "title": "Pregled" },
+    "public": {
+      "notFoundTitle": "Ovaj vodič nije dostupan",
+      "notFoundBody": "Link je možda isključen ili zamenjen. Zamolite prijatelja za novi.",
+      "footer": "Napravljeno uz {{appName}}",
+      "cta": "Napravite svoj vodič",
+      "language": "Jezik"
     }
   }
 }

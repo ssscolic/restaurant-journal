@@ -41,6 +41,12 @@ function mapsNameFromPath(pathname: string): string | undefined {
   }
 }
 
+/** A Google Maps search for a place by name and address, used when we have no saved Maps link. */
+export function mapsSearchUrl(name: string, address: string): string {
+  const query = [name, address, 'Beograd'].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+}
+
 /**
  * Recognizes Instagram and Google Maps links pasted by users. We never fetch
  * the link: we only read what is in the URL and keep it as the "source".
