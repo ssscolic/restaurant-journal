@@ -15,4 +15,8 @@ export class LocalEventTracker implements EventTracker {
     all.push({ ...event, createdAt: new Date().toISOString() })
     writeJson(KEY, all.slice(-MAX_EVENTS))
   }
+
+  async list(): Promise<AppEvent[]> {
+    return readJson<AppEvent[]>(KEY, [])
+  }
 }

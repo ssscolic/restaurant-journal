@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
+import { OfflineBanner } from '@/components/layout/OfflineBanner'
 import { PublicOnly, RequireSetup, RequireUser } from '@/components/layout/guards'
+import MetricsPage from '@/features/admin/MetricsPage'
 import CheckInPage from '@/features/checkin/CheckInPage'
 import LogPage from '@/features/checkin/LogPage'
 import DecideSetup from '@/features/decide/DecideSetup'
@@ -23,6 +25,7 @@ export default function App() {
   return (
     <ServicesProvider>
       <SessionProvider>
+        <OfflineBanner />
         <BrowserRouter>
           <Routes>
             <Route path="/welcome" element={<PublicOnly><Welcome /></PublicOnly>} />
@@ -52,6 +55,7 @@ export default function App() {
                   <Route path="log" element={<LogPage />} />
                   <Route path="guide" element={<GuidePage />} />
                   <Route path="settings" element={<Settings />} />
+                  <Route path="admin/metrics" element={<MetricsPage />} />
                 </Route>
               </Route>
             </Route>

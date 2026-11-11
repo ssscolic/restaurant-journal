@@ -32,7 +32,9 @@
     "list": "Want to try",
     "decide": "Decide",
     "guide": "My {{city}}",
-    "settings": "Settings"
+    "settings": "Settings",
+    "main": "Main",
+    "skip": "Skip to content"
   },
   "home": {
     "greeting": "Hi {{name}}",
@@ -352,5 +354,36 @@
       "cta": "Make your own guide",
       "language": "Language"
     }
+  },
+  "metrics": {
+    "link": "Usage metrics",
+    "title": "Usage metrics",
+    "localNote": "Based on {{count}} events recorded in this browser. Real numbers need the backend.",
+    "deniedTitle": "Not available",
+    "deniedBody": "This page is for the team.",
+    "thisWeek": "This week",
+    "activeCouples": "Active couples this week",
+    "decisionRate": "Sessions decided this week",
+    "medianTime": "Median time to decide",
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "within60": "Decided within 60 seconds",
+    "weeklyActive": "Active couples per week",
+    "funnel": "Sessions and activity by week",
+    "cols": {
+      "week": "Week",
+      "started": "Started",
+      "joined": "Partner joined",
+      "overlap": "Overlap",
+      "decided": "Decided",
+      "rate": "Rate",
+      "checkins": "Check-ins",
+      "shared": "Shares",
+      "views": "Views"
+    },
+    "definitions": "A couple is active in a week if either of you did anything. Session columns count sessions that started that week, and “Decided” includes ones decided later. Weeks run Monday to Sunday, Belgrade time."
+  },
+  "offline": {
+    "banner": "You're offline. What you've saved here is still available."
   }
 }

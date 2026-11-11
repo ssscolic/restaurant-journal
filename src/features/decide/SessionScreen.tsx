@@ -99,8 +99,8 @@ export default function SessionScreen() {
   if (view === null) {
     return (
       <div className="flex flex-col gap-4 pt-8">
-        <p>{t('session.notFound')}</p>
-        <Link to={scope.decidePath} className="font-medium text-clay underline">
+        <h1 className="text-3xl">{t('session.notFound')}</h1>
+        <Link to={scope.decidePath} className="inline-flex min-h-11 items-center font-medium text-clay underline">
           {t('session.toDecide')}
         </Link>
       </div>

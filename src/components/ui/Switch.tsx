@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 
-/** An on/off setting with a visible label. */
+/** An on/off setting with a visible label. The tappable area is 44px tall even though the track is smaller. */
 export function Switch({
   checked,
   onChange,
@@ -25,16 +25,18 @@ export function Switch({
         aria-labelledby={id}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative h-8 w-14 shrink-0 rounded-full transition-colors disabled:opacity-50 ${
-          checked ? 'bg-olive' : 'bg-line'
-        }`}
+        className="grid h-11 w-16 shrink-0 place-items-center disabled:opacity-50"
       >
         <span
           aria-hidden="true"
-          className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${
-            checked ? 'left-7' : 'left-1'
-          }`}
-        />
+          className={`relative block h-8 w-14 rounded-full transition-colors ${checked ? 'bg-olive' : 'bg-line'}`}
+        >
+          <span
+            className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${
+              checked ? 'left-7' : 'left-1'
+            }`}
+          />
+        </span>
       </button>
     </div>
   )

@@ -20,6 +20,12 @@ export function AppShell() {
   const { t } = useTranslation()
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-cream">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-xl bg-white px-4 py-3 font-medium focus:not-sr-only focus:absolute focus:left-3 focus:top-3"
+      >
+        {t('nav.skip')}
+      </a>
       <header className="flex items-center justify-between px-5 pt-[max(env(safe-area-inset-top),1rem)] pb-2">
         <span className="font-display text-xl text-clay">{brand.name}</span>
         <NavLink
@@ -31,12 +37,12 @@ export function AppShell() {
         </NavLink>
       </header>
 
-      <main className="flex-1 px-5 pb-28">
+      <main id="main" tabIndex={-1} className="flex-1 px-5 pb-28 outline-none">
         <Outlet />
       </main>
 
       <nav
-        aria-label="Main"
+        aria-label={t('nav.main')}
         className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-md justify-around border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
       >
         {tabs.map(({ to, key, Icon, ...rest }) => (

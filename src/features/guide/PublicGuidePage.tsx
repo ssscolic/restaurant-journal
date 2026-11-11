@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { brand } from '@/config/brand'
-import type { Locale, PublicGuide } from '@/domain/types'
-import { LOCALES, setLocale } from '@/i18n'
+import { LanguageSwitch } from '@/components/LanguageSwitch'
+import type { PublicGuide } from '@/domain/types'
 import { useServices } from '@/hooks/services'
 import { GuideView } from './GuideView'
 
@@ -18,29 +18,6 @@ function useNoIndex() {
     document.head.appendChild(meta)
     return () => meta.remove()
   }, [])
-}
-
-function LanguageSwitch() {
-  const { t, i18n } = useTranslation()
-  const short = (l: Locale) => (l === 'en' ? 'EN' : 'SR')
-  return (
-    <div role="radiogroup" aria-label={t('guide.public.language')} className="flex rounded-full bg-sand p-1">
-      {LOCALES.map((l) => (
-        <button
-          key={l}
-          type="button"
-          role="radio"
-          aria-checked={i18n.language === l}
-          onClick={() => setLocale(l)}
-          className={`min-h-11 min-w-12 rounded-full px-3 text-sm font-medium ${
-            i18n.language === l ? 'bg-white shadow-sm' : 'text-muted'
-          }`}
-        >
-          {short(l)}
-        </button>
-      ))}
-    </div>
-  )
 }
 
 /**

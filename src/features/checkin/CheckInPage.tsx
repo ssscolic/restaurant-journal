@@ -78,8 +78,8 @@ export default function CheckInPage() {
   if (load.status === 'missing') {
     return (
       <div className="flex flex-col gap-4 pt-8">
-        <p>{t('checkin.notFound')}</p>
-        <Link to={homePath} className="font-medium text-clay underline">
+        <h1 className="text-3xl">{t('checkin.notFound')}</h1>
+        <Link to={homePath} className="inline-flex min-h-11 items-center font-medium text-clay underline">
           {t('decided.back')}
         </Link>
       </div>

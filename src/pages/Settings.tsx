@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { BudgetSettings } from '@/features/budget/BudgetSettings'
@@ -6,6 +7,7 @@ import { LOCALES, setLocale } from '@/i18n'
 import type { Locale } from '@/domain/types'
 import { useServices } from '@/hooks/services'
 import { useSession } from '@/hooks/session'
+import { isAdminHere } from '@/lib/admin'
 
 export default function Settings() {
   const { t, i18n } = useTranslation()
@@ -49,6 +51,16 @@ export default function Settings() {
           {t('settings.signOut')}
         </Button>
       </section>
+
+      {isAdminHere(user?.email) ? (
+        <Link
+          to="/admin/metrics"
+          className="inline-flex min-h-12 items-center justify-between rounded-2xl border border-line bg-white px-5 font-medium hover:bg-sand"
+        >
+          <span>{t('metrics.link')}</span>
+          <span aria-hidden="true" className="text-muted">›</span>
+        </Link>
+      ) : null}
 
       {resetDemoData ? (
         <section className="flex flex-col gap-3">

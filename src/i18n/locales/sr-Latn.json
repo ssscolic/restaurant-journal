@@ -32,7 +32,9 @@
     "list": "Želimo da probamo",
     "decide": "Odluči",
     "guide": "Moj grad",
-    "settings": "Podešavanja"
+    "settings": "Podešavanja",
+    "main": "Glavna navigacija",
+    "skip": "Preskoči na sadržaj"
   },
   "home": {
     "greeting": "Zdravo, {{name}}",
@@ -356,5 +358,37 @@
       "cta": "Napravite svoj vodič",
       "language": "Jezik"
     }
+  },
+  "metrics": {
+    "link": "Statistika korišćenja",
+    "title": "Statistika korišćenja",
+    "localNote": "Na osnovu {{count}} događaja zabeleženih u ovom pregledaču. Pravi brojevi zahtevaju backend.",
+    "deniedTitle": "Nije dostupno",
+    "deniedBody": "Ova strana je za tim.",
+    "thisWeek": "Ove nedelje",
+    "activeCouples": "Aktivni parovi ove nedelje",
+    "decisionRate": "Odlučene sesije ove nedelje",
+    "medianTime": "Medijana vremena do odluke",
+    "seconds_one": "{{count}} sekunda",
+    "seconds_few": "{{count}} sekunde",
+    "seconds_other": "{{count}} sekundi",
+    "within60": "Odlučeno u roku od 60 sekundi",
+    "weeklyActive": "Aktivni parovi po nedelji",
+    "funnel": "Sesije i aktivnost po nedelji",
+    "cols": {
+      "week": "Nedelja",
+      "started": "Pokrenuto",
+      "joined": "Partner se pridružio",
+      "overlap": "Poklapanje",
+      "decided": "Odlučeno",
+      "rate": "Udeo",
+      "checkins": "Odgovori",
+      "shared": "Deljenja",
+      "views": "Pregledi"
+    },
+    "definitions": "Par je aktivan u nedelji ako je bilo ko od vas nešto uradio. Kolone o sesijama broje sesije pokrenute te nedelje, a „Odlučeno” uključuje i one odlučene kasnije. Nedelje traju od ponedeljka do nedelje, po beogradskom vremenu."
+  },
+  "offline": {
+    "banner": "Niste na mreži. Ono što ste ovde sačuvali i dalje je dostupno."
   }
 }

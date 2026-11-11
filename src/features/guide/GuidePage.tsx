@@ -157,7 +157,7 @@ export default function GuidePage() {
           <div className="flex flex-col gap-3 rounded-3xl border border-dashed border-line bg-white/60 p-6">
             <h3 className="text-xl">{t('guide.empty.title')}</h3>
             <p className="text-muted">{t('guide.empty.body')}</p>
-            <Link to="/log" className="font-medium text-clay underline underline-offset-2">
+            <Link to="/log" className="inline-flex min-h-11 items-center font-medium text-clay underline underline-offset-2">
               {t('guide.empty.cta')}
             </Link>
           </div>

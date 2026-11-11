@@ -25,3 +25,8 @@ dist-ssr
 
 # Local Claude Code settings
 .claude/settings.local.json
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example

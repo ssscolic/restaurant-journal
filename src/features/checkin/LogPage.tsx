@@ -94,7 +94,7 @@ export default function LogPage() {
                   </span>
                   <Link
                     to={`${scope.checkInPath}/${c.sessionId}`}
-                    className="inline-flex min-h-11 items-center font-medium text-clay underline underline-offset-2"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-end font-medium text-clay underline underline-offset-2"
                   >
                     {t('log.edit')}
                   </Link>

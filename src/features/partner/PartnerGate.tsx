@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { brand } from '@/config/brand'
 import type { PartnerContext } from '@/domain/types'
 import { ListScopeProvider, type ListScope } from '@/features/list/scope'
@@ -78,12 +79,15 @@ export function PartnerGate() {
     <ListScopeProvider value={scope}>
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-cream">
         <header className="flex flex-col gap-1 px-5 pt-[max(env(safe-area-inset-top),1rem)] pb-2">
-          <span className="font-display text-xl text-clay">{brand.name}</span>
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-display text-xl text-clay">{brand.name}</span>
+            <LanguageSwitch />
+          </div>
           <p className="text-sm text-muted">
             {t('partner.invitedBy', { name: ctx.partnerName, owner: ctx.ownerName })}
           </p>
         </header>
-        <main className="flex-1 px-5 pb-6">
+        <main id="main" className="flex-1 px-5 pb-6">
           <Outlet />
         </main>
         <footer className="px-5 pb-28 text-center">
@@ -99,7 +103,7 @@ export function PartnerGate() {
           </button>
         </footer>
         <nav
-          aria-label="Main"
+          aria-label={t('nav.main')}
           className="fixed inset-x-0 bottom-0 z-10 mx-auto flex w-full max-w-md justify-around border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
         >
           {[

@@ -150,6 +150,11 @@ export interface GuideRepository {
 
 export interface EventTracker {
   track(event: Omit<AppEvent, 'createdAt'>): void
+  /**
+   * Every recorded event, oldest first, for the admin metrics page. Locally this
+   * is only what this browser recorded; on Supabase it must be restricted to admins.
+   */
+  list(): Promise<AppEvent[]>
 }
 
 export interface Services {

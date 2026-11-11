@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { brand } from '@/config/brand'
 import { Button } from '@/components/ui/Button'
 import { TextField } from '@/components/ui/TextField'
@@ -32,7 +33,10 @@ export default function Welcome() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-6 py-10">
       <div className="flex flex-col gap-4">
-        <span className="font-display text-2xl text-clay">{brand.name}</span>
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-display text-2xl text-clay">{brand.name}</span>
+          <LanguageSwitch />
+        </div>
         <h1 className="text-4xl leading-tight">{t('welcome.title')}</h1>
         <p className="text-lg text-muted">{t('welcome.subtitle')}</p>
       </div>
