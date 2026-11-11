@@ -1,5 +1,6 @@
 import type { Services } from '../ports'
 import { LocalAuthService } from './auth'
+import { LocalCheckInRepository } from './checkins'
 import { LocalCoupleRepository } from './couples'
 import { LocalEventTracker } from './events'
 import { LocalPartnerAccess } from './partners'
@@ -15,17 +16,22 @@ export function createLocalServices(
   const auth = new LocalAuthService()
   const couples = new LocalCoupleRepository()
   const events = new LocalEventTracker()
+  const sessions = new LocalSessionRepository({ events, ...options })
   return {
     auth,
     couples,
     restaurants: new LocalRestaurantProvider(),
     wishlist: new LocalWishlistRepository(),
     partners: new LocalPartnerAccess(couples),
-    sessions: new LocalSessionRepository({ events, ...options }),
+    sessions,
+    checkIns: new LocalCheckInRepository({ events, now: options.now }),
     events,
     resetDemoData: () => {
       clearAll()
       void auth.signOut()
+    },
+    devTools: {
+      backdateLatestDecision: (coupleId) => sessions.devBackdateLatestDecision(coupleId),
     },
   }
 }

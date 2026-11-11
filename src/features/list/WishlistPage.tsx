@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { CheckInPrompt } from '@/features/checkin/CheckInPrompt'
 import { ActiveSessionCard } from '@/features/decide/ActiveSessionCard'
 import { useServices } from '@/hooks/services'
 import { nameOf, useListScope } from './scope'
@@ -16,6 +17,7 @@ export default function WishlistPage() {
     <div className="flex flex-col gap-5 pt-4">
       {/* The partner's link opens here, so a session the owner just started is surfaced first. */}
       {scope.actor === 'partner' ? <ActiveSessionCard /> : null}
+      {scope.actor === 'partner' ? <CheckInPrompt /> : null}
 
       <div className="flex items-end justify-between gap-3">
         <div>

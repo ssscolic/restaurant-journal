@@ -40,7 +40,8 @@
     "emptyBody": "Pokrenite sesiju za večeras. {{partner}} glasa preko linka, bez instalacije.",
     "startSession": "Odluči za večeras",
     "addPlace": "Dodaj mesto koje želimo da probamo",
-    "catalogue": "{{count}} restorana u gradu {{city}} spremno za pregled"
+    "catalogue": "{{count}} restorana u gradu {{city}} spremno za pregled",
+    "log": "Gde smo bili"
   },
   "settings": {
     "title": "Podešavanja",
@@ -52,7 +53,10 @@
     "demoData": "Demo podaci",
     "demoDataBody": "Sve se čuva u ovom pregledaču dok gradimo front end.",
     "reset": "Obriši demo podatke",
-    "resetConfirm": "Ovo briše nalog, par i liste na ovom uređaju. Nastaviti?"
+    "resetConfirm": "Ovo briše nalog, par i liste na ovom uređaju. Nastaviti?",
+    "backdate": "Pretvaraj se da je naš poslednji obrok bio juče",
+    "backdateDone": "Gotovo. Pogledajte početnu stranu.",
+    "backdateNone": "Još nema odlučene sesije."
   },
   "list": {
     "title": "Želimo da probamo",
@@ -253,6 +257,61 @@
     "no_tie": "Nema izjednačenja za rešavanje.",
     "no_candidates": "Nema mesta za izbor.",
     "unknown": "Nešto nije u redu. Pokušajte ponovo."
+  },
+  "checkin": {
+    "prompt": {
+      "eyebrow": "Jutro posle",
+      "title": "Kako je bilo: {{name}}?",
+      "body": "Jedan dodir: biste li se vratili?",
+      "cta": "Odgovori"
+    },
+    "question": "Bili ste u: {{name}}. Biste li se vratili?",
+    "verdicts": { "yes": "Da", "occasion": "Za pravu priliku", "no": "Ne" },
+    "skip": "Nismo išli",
+    "saved": "Sačuvano. Hvala!",
+    "movedOffList": "{{name}} više nije na listi želja.",
+    "yourAnswer": "Vaš odgovor",
+    "detailsTitle": "Da zapamtimo još nešto? (nije obavezno)",
+    "occasions": "Dobro za…",
+    "dishNotes": "Jela koja treba naručiti ili preskočiti",
+    "dishPlaceholder": "uzmite jagnjeći vrat, preskočite dezert",
+    "amount": "Otprilike koliko ste potrošili? (RSD)",
+    "amountHint": "Nije obavezno. Koristi se samo za vaš mesečni zbir.",
+    "amountInvalid": "Unesite broj ili ostavite prazno.",
+    "done": "Gotovo",
+    "notFound": "Nismo pronašli taj obrok."
+  },
+  "occasions": {
+    "parents": "Roditelji u poseti",
+    "impressive": "Impresivno, a opušteno",
+    "cheap-late": "Jeftino i do kasno",
+    "worth-the-wait": "Vredi čekanja"
+  },
+  "log": {
+    "title": "Gde smo bili",
+    "count_one": "{{count}} obrok",
+    "count_few": "{{count}} obroka",
+    "count_other": "{{count}} obroka",
+    "empty": "Još ništa nije upisano. Kad odlučite gde ćete jesti, sutradan ćemo vas pitati biste li se vratili.",
+    "spent": "Potrošeno oko {{amount}}",
+    "edit": "Izmeni"
+  },
+  "budget": {
+    "title": "Ovaj mesec",
+    "spentOf": "{{spent}} od {{budget}}",
+    "left": "Preostalo: {{amount}}",
+    "above": "{{amount}} iznad plana",
+    "note": "Računa se iz iznosa koje unesete posle obroka.",
+    "setPrompt": "Postavite mesečni budžet za jelo van kuće (nije obavezno)",
+    "decideNote": "Preostalo ovog meseca: {{left}}. Mesta koja se uklapaju dobijaju mali podstrek.",
+    "settings": {
+      "title": "Budžet za jelo van kuće",
+      "body": "Nije obavezno. Prikazujemo tekući zbir iz vaših odgovora i blago favorizujemo mesta koja se uklapaju u ono što je ostalo. Ništa se nikada ne blokira.",
+      "label": "Mesečni budžet (RSD)",
+      "invalid": "Unesite pozitivan broj.",
+      "remove": "Ukloni budžet",
+      "saved": "Sačuvano"
+    }
   },
   "placeholder": {
     "guide": {

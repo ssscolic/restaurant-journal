@@ -192,6 +192,22 @@ export class LocalSessionRepository implements SessionRepository {
     this.track('partner_joined', s, 'partner', { via })
   }
 
+  /** Local-only: makes the latest decided session look 30 hours old, so its check-in is due. */
+  async devBackdateLatestDecision(coupleId: string): Promise<boolean> {
+    const latest = this.all()
+      .filter((s) => s.coupleId === coupleId && s.status === 'decided' && s.decidedAt)
+      .sort((a, b) => (b.decidedAt ?? '').localeCompare(a.decidedAt ?? ''))[0]
+    if (!latest) return false
+    const shift = (iso: string | null) =>
+      iso === null ? null : new Date(new Date(iso).getTime() - 30 * 3_600_000).toISOString()
+    this.save({
+      ...latest,
+      createdAt: shift(latest.createdAt) as string,
+      decidedAt: shift(latest.decidedAt),
+    })
+    return true
+  }
+
   async listForCouple(coupleId: string): Promise<DecisionSession[]> {
     const now = this.now()
     return this.all()

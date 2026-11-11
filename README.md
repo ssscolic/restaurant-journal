@@ -67,9 +67,19 @@ The rules (tunable in `src/config/decision.ts`):
 
 Code: the rules are pure functions in `src/lib/decision/` (`engine.ts`, `candidates.ts`, `week.ts`) with no storage or UI. `src/data/local/sessions.ts` applies them and records analytics events (`session_started`, `partner_joined`, `overlap_found`, `session_decided`). Screens are in `src/features/decide/`.
 
+## Check-in and budget (Phase 4)
+
+- **The morning after:** once a session is decided, the Home screen (and the partner's list page) shows "How was X?" from 06:00 Belgrade time the next day. Tap Yes / For the right occasion / No and the answer is saved right away. Dish notes ("get the lamb neck, skip dessert"), occasion tags and the approximate amount spent are optional and come after. "We didn't go" stops the prompt without counting as a visit. Unanswered meals stop being asked about after 14 days.
+- **What an answer does:** places they'd go back to rank higher in future sessions, "something new" skips anywhere they've been, and a "No" place is never offered again (change the answer in the log to undo it). A place they've visited comes off the want-to-try list.
+- **The log:** `/log` ("Where we've been") lists meals and lets you edit any answer. Occasion tags are what the shareable guide will be grouped by in Phase 5.
+- **Budget:** set an optional monthly eating-out budget in Settings. Home shows a running total from check-in amounts, counted by the date of the meal, and the Decide screen says what's left this month. Places whose typical cost fits what's left per weekly outing get a small ranking nudge; nothing is ever hidden and there is no warning, going over just shows "X above plan". Typical costs per price level are placeholders in `src/config/budget.ts`.
+- **Trying it out:** Settings has a demo button that makes your last decided meal look 30 hours old, so you don't have to wait until tomorrow morning.
+
+Code: due-date and history rules are pure functions in `src/lib/checkin/` and `src/lib/budget.ts`, with tests. Screens are in `src/features/checkin/` and `src/features/budget/`.
+
 ## Known limits of the front-end-only build
 
 - Sign-in is a local stand-in; Google/Apple sign-in are disabled until the backend exists.
 - The partner link only works in the browser that created it, because tokens and lists live in that browser's localStorage. A partner on another device needs the Supabase backend. The `PartnerAccess` interface in `src/data/ports.ts` is where that swaps in.
 - The session link, like the partner link, only works in the browser that created it. Until Supabase is connected, use "hand over the phone" for two people on one device.
-- "Would go back" places and the monthly budget boost feed candidate ranking, but check-ins (Phase 4) don't exist yet, so those inputs are empty for now.
+- The morning-after prompt only appears when someone opens the app (no email or push yet).

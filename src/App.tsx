@@ -1,6 +1,8 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { PublicOnly, RequireSetup, RequireUser } from '@/components/layout/guards'
+import CheckInPage from '@/features/checkin/CheckInPage'
+import LogPage from '@/features/checkin/LogPage'
 import DecideSetup from '@/features/decide/DecideSetup'
 import PartnerDecide from '@/features/decide/PartnerDecide'
 import SessionScreen from '@/features/decide/SessionScreen'
@@ -31,6 +33,7 @@ export default function App() {
               <Route path="add" element={<AddPlacePage />} />
               <Route path="decide" element={<PartnerDecide />} />
               <Route path="decide/:sessionId" element={<SessionScreen />} />
+              <Route path="checkin/:sessionId" element={<CheckInPage />} />
             </Route>
 
             <Route element={<RequireSetup />}>
@@ -41,6 +44,8 @@ export default function App() {
                   <Route path="list/add" element={<AddPlacePage />} />
                   <Route path="decide" element={<DecideSetup />} />
                   <Route path="decide/:sessionId" element={<SessionScreen />} />
+                  <Route path="checkin/:sessionId" element={<CheckInPage />} />
+                  <Route path="log" element={<LogPage />} />
                   <Route path="guide" element={<Placeholder section="guide" />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>

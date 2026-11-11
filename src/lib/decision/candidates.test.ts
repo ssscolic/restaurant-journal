@@ -92,6 +92,30 @@ describe('mood', () => {
   })
 })
 
+describe('history', () => {
+  const all = [place('liked'), place('disliked'), place('untried'), place('visited')]
+
+  it('never offers a place they said no to, even if it is on the want-to-try list', () => {
+    const result = build(all, {}, { excludeIds: new Set(['disliked']), wishlistIds: new Set(['disliked']) })
+    expect(result.map((r) => r.id)).not.toContain('disliked')
+    expect(result).toHaveLength(3)
+  })
+
+  it('ranks places they would go back to above untried ones', () => {
+    const result = build(all, {}, { goBackIds: new Set(['liked']), visitedIds: new Set(['liked']) })
+    expect(result[0]?.id).toBe('liked')
+  })
+
+  it('does not favor would-go-back places when they want something new', () => {
+    const result = build(
+      all,
+      { mood: 'new' },
+      { goBackIds: new Set(['liked']), visitedIds: new Set(['liked', 'visited']) },
+    )
+    expect(result.map((r) => r.id).sort()).toEqual(['disliked', 'untried'])
+  })
+})
+
 describe('distance', () => {
   const origin = { lat: 44.8125, lng: 20.4612 } // central Belgrade
   const near = place('near', { lat: 44.8176, lng: 20.457 })

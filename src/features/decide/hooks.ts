@@ -6,7 +6,7 @@ import { useServices } from '@/hooks/services'
 const POLL_MS = 2000
 
 /** Calls `refresh` now, every few seconds while the tab is visible, and when another tab changes storage. */
-function useLiveRefresh(refresh: () => Promise<void>, intervalMs: number) {
+export function useLiveRefresh(refresh: () => Promise<void>, intervalMs: number) {
   useEffect(() => {
     void refresh()
     const onChange = () => void refresh()

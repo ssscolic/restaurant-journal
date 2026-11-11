@@ -4,12 +4,16 @@ import { useTranslation } from 'react-i18next'
 import { decision } from '@/config/decision'
 import { Button } from '@/components/ui/Button'
 import { Chip } from '@/components/ui/Chip'
-import type { PriceLevel, Restaurant } from '@/domain/types'
+import type { CheckIn, PriceLevel, Restaurant } from '@/domain/types'
 import { useListScope } from '@/features/list/scope'
 import { useServices } from '@/hooks/services'
-import { buildCandidates, matchesFilters } from '@/lib/decision/candidates'
+import { budgetBoost, budgetStatus } from '@/lib/budget'
+import { placeHistory } from '@/lib/checkin/history'
+import { buildCandidates, eligiblePlaces } from '@/lib/decision/candidates'
+import { formatRsd } from '@/lib/money'
 import { EMPTY_FILTERS, type Mood, type SessionFilters } from '@/lib/decision/types'
 import { priceLabel } from '@/lib/utils'
+import { useSession } from '@/hooks/session'
 import { ActiveSessionCard } from './ActiveSessionCard'
 
 const MOODS: Mood[] = ['light', 'hearty', 'new']
@@ -24,13 +28,16 @@ const uniqueSorted = (xs: string[]) =>
 
 /** Filters for tonight, then start. The couple's want-to-try places are offered first. */
 export default function DecideSetup() {
-  const { t } = useTranslation()
-  const { restaurants, wishlist, sessions } = useServices()
+  const { t, i18n } = useTranslation()
+  const { restaurants, wishlist, sessions, checkIns } = useServices()
+  const { couple } = useSession()
   const scope = useListScope()
   const navigate = useNavigate()
 
   const [all, setAll] = useState<Restaurant[] | null>(null)
   const [wishlistIds, setWishlistIds] = useState<Set<string>>(new Set())
+  const [log, setLog] = useState<CheckIn[]>([])
+  const [now] = useState(() => new Date())
   const [filters, setFilters] = useState<SessionFilters>(EMPTY_FILTERS)
   const [locating, setLocating] = useState(false)
   const [locationError, setLocationError] = useState(false)
@@ -39,13 +46,20 @@ export default function DecideSetup() {
   useEffect(() => {
     void restaurants.list().then(setAll)
     void wishlist.list(scope.coupleId).then((items) => setWishlistIds(new Set(items.map((i) => i.restaurantId))))
-  }, [restaurants, wishlist, scope.coupleId])
+    void checkIns.listForCouple(scope.coupleId).then(setLog)
+  }, [restaurants, wishlist, checkIns, scope.coupleId])
+
+  const history = useMemo(() => placeHistory(log), [log])
+  const budget = useMemo(
+    () => budgetStatus(couple?.monthlyBudget ?? null, log, now),
+    [couple?.monthlyBudget, log, now],
+  )
 
   const neighborhoods = useMemo(() => uniqueSorted((all ?? []).map((r) => r.neighborhood)), [all])
   const cuisines = useMemo(() => uniqueSorted((all ?? []).map((r) => r.cuisine)), [all])
   const matching = useMemo(
-    () => (all ?? []).filter((r) => matchesFilters(r, filters)).length,
-    [all, filters],
+    () => eligiblePlaces(all ?? [], filters, history.visitedIds, history.excludeIds).length,
+    [all, filters, history],
   )
   const enough = matching >= decision.minCandidates
 
@@ -88,11 +102,12 @@ export default function DecideSetup() {
       const picked = buildCandidates({
         restaurants: all,
         wishlistIds,
-        // Check-ins arrive in a later phase; until then there is no history to draw on.
-        goBackIds: new Set(),
-        visitedIds: new Set(),
+        goBackIds: history.goBackIds,
+        visitedIds: history.visitedIds,
+        excludeIds: history.excludeIds,
         filters,
         seed: `${scope.coupleId}:${Date.now()}`,
+        budgetBoost: budgetBoost(budget),
       })
       const view = await sessions.create({
         coupleId: scope.coupleId,
@@ -113,6 +128,12 @@ export default function DecideSetup() {
       </div>
 
       <ActiveSessionCard />
+
+      {budget && scope.actor === 'owner' ? (
+        <p className="rounded-2xl bg-sand px-4 py-3 text-sm text-muted">
+          {t('budget.decideNote', { left: formatRsd(budget.left, i18n.language) })}
+        </p>
+      ) : null}
 
       <section className="flex flex-col gap-3" aria-labelledby="f-mood">
         <h2 id="f-mood" className="text-lg">{t('decide.filters.mood')}</h2>

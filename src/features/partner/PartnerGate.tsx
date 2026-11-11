@@ -44,6 +44,7 @@ export function PartnerGate() {
         listPath: `/p/${token}`,
         addPath: `/p/${token}/add`,
         decidePath: `/p/${token}/decide`,
+        checkInPath: `/p/${token}/checkin`,
       },
     [ctx, token],
   )

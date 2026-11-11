@@ -15,6 +15,8 @@ export interface ListScope {
   addPath: string
   /** Where decision sessions live: `/decide` for the owner, `/p/<token>/decide` for the partner. */
   decidePath: string
+  /** Where a meal's check-in lives: `/checkin` for the owner, `/p/<token>/checkin` for the partner. */
+  checkInPath: string
 }
 
 const ListScopeContext = createContext<ListScope | null>(null)

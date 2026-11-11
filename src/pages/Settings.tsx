@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
+import { BudgetSettings } from '@/features/budget/BudgetSettings'
 import { LOCALES, setLocale } from '@/i18n'
 import type { Locale } from '@/domain/types'
 import { useServices } from '@/hooks/services'
@@ -7,8 +9,9 @@ import { useSession } from '@/hooks/session'
 
 export default function Settings() {
   const { t, i18n } = useTranslation()
-  const { auth, resetDemoData } = useServices()
-  const { user } = useSession()
+  const { auth, resetDemoData, devTools } = useServices()
+  const { user, couple } = useSession()
+  const [backdated, setBackdated] = useState<'done' | 'none' | null>(null)
 
   const label = (l: Locale) => (l === 'en' ? t('settings.english') : t('settings.serbian'))
 
@@ -38,6 +41,8 @@ export default function Settings() {
         </div>
       </section>
 
+      <BudgetSettings />
+
       <section className="flex flex-col gap-3">
         {user ? <p className="text-muted">{t('settings.account', { email: user.email })}</p> : null}
         <Button variant="secondary" onClick={() => void auth.signOut()}>
@@ -49,6 +54,21 @@ export default function Settings() {
         <section className="flex flex-col gap-3">
           <h2 className="text-lg">{t('settings.demoData')}</h2>
           <p className="text-sm text-muted">{t('settings.demoDataBody')}</p>
+          {devTools && couple ? (
+            <>
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  void devTools.backdateLatestDecision(couple.id).then((ok) => setBackdated(ok ? 'done' : 'none'))
+                }
+              >
+                {t('settings.backdate')}
+              </Button>
+              <p role="status" className="min-h-5 text-sm text-muted">
+                {backdated === 'done' ? t('settings.backdateDone') : backdated === 'none' ? t('settings.backdateNone') : ''}
+              </p>
+            </>
+          ) : null}
           <Button
             variant="ghost"
             onClick={() => {

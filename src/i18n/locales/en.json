@@ -40,7 +40,8 @@
     "emptyBody": "Start a session for tonight. {{partner}} votes from a link, with nothing to install.",
     "startSession": "Decide for tonight",
     "addPlace": "Add a place to try",
-    "catalogue": "{{count}} {{city}} restaurants ready to browse"
+    "catalogue": "{{count}} {{city}} restaurants ready to browse",
+    "log": "Where we've been"
   },
   "settings": {
     "title": "Settings",
@@ -52,7 +53,10 @@
     "demoData": "Demo data",
     "demoDataBody": "Everything is stored in this browser while we build the front end.",
     "reset": "Reset demo data",
-    "resetConfirm": "This clears your account, couple and lists on this device. Continue?"
+    "resetConfirm": "This clears your account, couple and lists on this device. Continue?",
+    "backdate": "Pretend our last meal was yesterday",
+    "backdateDone": "Done. Check the home screen.",
+    "backdateNone": "No decided session yet."
   },
   "list": {
     "title": "Want to try",
@@ -251,6 +255,60 @@
     "no_tie": "There's no tie to break.",
     "no_candidates": "No places to choose from.",
     "unknown": "Something went wrong. Please try again."
+  },
+  "checkin": {
+    "prompt": {
+      "eyebrow": "The morning after",
+      "title": "How was {{name}}?",
+      "body": "One tap: would you go back?",
+      "cta": "Answer"
+    },
+    "question": "You went to {{name}}. Would you go back?",
+    "verdicts": { "yes": "Yes", "occasion": "For the right occasion", "no": "No" },
+    "skip": "We didn't go",
+    "saved": "Saved. Thanks!",
+    "movedOffList": "{{name}} is off your want-to-try list now.",
+    "yourAnswer": "Your answer",
+    "detailsTitle": "Anything to remember? (optional)",
+    "occasions": "Good for…",
+    "dishNotes": "Dishes to order or skip",
+    "dishPlaceholder": "get the lamb neck, skip dessert",
+    "amount": "About how much did you spend? (RSD)",
+    "amountHint": "Optional. It only feeds your monthly total.",
+    "amountInvalid": "Enter a number, or leave it empty.",
+    "done": "Done",
+    "notFound": "We couldn't find that meal."
+  },
+  "occasions": {
+    "parents": "Parents visiting",
+    "impressive": "Impressive but not stuffy",
+    "cheap-late": "Cheap and late",
+    "worth-the-wait": "Worth the wait"
+  },
+  "log": {
+    "title": "Where we've been",
+    "count_one": "{{count}} meal",
+    "count_other": "{{count}} meals",
+    "empty": "Nothing logged yet. After you decide where to eat, we'll ask the next morning whether you'd go back.",
+    "spent": "Spent about {{amount}}",
+    "edit": "Edit"
+  },
+  "budget": {
+    "title": "This month",
+    "spentOf": "{{spent}} of {{budget}}",
+    "left": "{{amount}} left",
+    "above": "{{amount}} above plan",
+    "note": "Counted from the amounts you add after meals.",
+    "setPrompt": "Set a monthly eating-out budget (optional)",
+    "decideNote": "Left this month: {{left}}. Places that fit get a small nudge.",
+    "settings": {
+      "title": "Eating-out budget",
+      "body": "Optional. We show a running total from your check-ins and gently favor places that fit what's left. Nothing is ever blocked.",
+      "label": "Monthly budget (RSD)",
+      "invalid": "Enter a positive number.",
+      "remove": "Remove budget",
+      "saved": "Saved"
+    }
   },
   "placeholder": {
     "guide": {

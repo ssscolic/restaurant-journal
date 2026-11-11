@@ -16,6 +16,7 @@ export function OwnerScope() {
         listPath: '/list',
         addPath: '/list/add',
         decidePath: '/decide',
+        checkInPath: '/checkin',
       },
     [couple],
   )

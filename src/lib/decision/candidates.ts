@@ -8,10 +8,12 @@ export interface CandidateInput {
   restaurants: Restaurant[]
   /** Places on the couple's want-to-try list. */
   wishlistIds: ReadonlySet<string>
-  /** Places they've marked "would go back" (from check-ins). */
+  /** Places they've marked "would go back" (yes, or for the right occasion). */
   goBackIds: ReadonlySet<string>
   /** Every place they've been to, for the "something new" mood. */
   visitedIds: ReadonlySet<string>
+  /** Places they said "no" to: never offered again. */
+  excludeIds?: ReadonlySet<string>
   filters: SessionFilters
   /** Makes the order of equally good places stable for one session but different between sessions. */
   seed: string
@@ -51,6 +53,16 @@ export function matchesFilters(
   return true
 }
 
+/** Every place that passes the filters and hasn't been ruled out. Used for the live match count too. */
+export function eligiblePlaces(
+  restaurants: Restaurant[],
+  filters: SessionFilters,
+  visitedIds: ReadonlySet<string> = new Set(),
+  excludeIds: ReadonlySet<string> = new Set(),
+): Restaurant[] {
+  return restaurants.filter((r) => !excludeIds.has(r.id) && matchesFilters(r, filters, visitedIds))
+}
+
 /**
  * The places a session offers. Candidates come from the couple's want-to-try
  * list, their past "would go back" places and the curated database; places
@@ -60,16 +72,14 @@ export function buildCandidates(input: CandidateInput): Restaurant[] {
   const { filters, wishlistIds, goBackIds, visitedIds, seed } = input
   const limit = input.limit ?? decision.candidateLimit
 
-  const scored = input.restaurants
-    .filter((r) => matchesFilters(r, filters, visitedIds))
-    .map((r) => {
-      let score = 0
-      if (wishlistIds.has(r.id)) score += 3
-      if (goBackIds.has(r.id) && filters.mood !== 'new') score += 2
-      if (filters.mood === 'new' && r.tags.includes('new')) score += 2
-      score += input.budgetBoost?.(r) ?? 0
-      return { r, score, tie: hash(`${seed}:${r.id}`) }
-    })
+  const scored = eligiblePlaces(input.restaurants, filters, visitedIds, input.excludeIds).map((r) => {
+    let score = 0
+    if (wishlistIds.has(r.id)) score += 3
+    if (goBackIds.has(r.id) && filters.mood !== 'new') score += 2
+    if (filters.mood === 'new' && r.tags.includes('new')) score += 2
+    score += input.budgetBoost?.(r) ?? 0
+    return { r, score, tie: hash(`${seed}:${r.id}`) }
+  })
 
   scored.sort((a, b) => b.score - a.score || a.tie - b.tie)
   return scored.slice(0, limit).map((x) => x.r)

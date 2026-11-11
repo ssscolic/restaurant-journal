@@ -102,6 +102,48 @@ export interface NewWishlistItem {
   addedBy: Actor
 }
 
+/** "Would you go back?" */
+export type Verdict = 'yes' | 'occasion' | 'no'
+
+/**
+ * The couple's answer after a meal. One per decided session. A null verdict
+ * means "we didn't go": it is kept so we stop asking, but it doesn't count as a visit.
+ */
+export interface CheckIn {
+  id: string
+  coupleId: string
+  sessionId: string
+  restaurantId: string
+  verdict: Verdict | null
+  /** "Get the lamb neck, skip dessert". */
+  dishNotes: string
+  /** Approximate spend for the couple, in RSD. Feeds the monthly budget total. */
+  amountSpent: number | null
+  /** Ids from config/occasions.ts. Used to group the shareable guide. */
+  occasionTags: string[]
+  /** The Belgrade date of the meal (YYYY-MM-DD): decides which month the spend counts in. */
+  visitedOn: string
+  by: Actor
+  createdAt: string
+  updatedAt: string
+}
+
+export interface NewCheckIn {
+  coupleId: string
+  sessionId: string
+  restaurantId: string
+  verdict: Verdict | null
+  visitedOn: string
+  by: Actor
+  dishNotes?: string
+  amountSpent?: number | null
+  occasionTags?: string[]
+}
+
+export type CheckInPatch = Partial<
+  Pick<CheckIn, 'verdict' | 'dishNotes' | 'amountSpent' | 'occasionTags'>
+>
+
 /** What the partner's link reveals: just enough to show and edit the shared list. */
 export interface PartnerContext {
   coupleId: string

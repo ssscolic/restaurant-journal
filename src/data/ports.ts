@@ -1,7 +1,10 @@
 import type {
   AppEvent,
   AuthProvider,
+  CheckIn,
+  CheckInPatch,
   Couple,
+  NewCheckIn,
   NewCouple,
   NewRestaurant,
   NewWishlistItem,
@@ -109,6 +112,19 @@ export interface SessionRepository {
   listForCouple(coupleId: string): Promise<DecisionSession[]>
 }
 
+/**
+ * The couple's log of meals: one check-in per decided session. Creating a
+ * second one for the same session returns the first. Invalid values reject
+ * with a ZodError.
+ */
+export interface CheckInRepository {
+  /** Newest meal first. */
+  listForCouple(coupleId: string): Promise<CheckIn[]>
+  getBySession(sessionId: string): Promise<CheckIn | null>
+  create(input: NewCheckIn): Promise<CheckIn>
+  update(checkInId: string, patch: CheckInPatch): Promise<CheckIn>
+}
+
 export interface EventTracker {
   track(event: Omit<AppEvent, 'createdAt'>): void
 }
@@ -120,7 +136,13 @@ export interface Services {
   wishlist: WishlistRepository
   partners: PartnerAccess
   sessions: SessionRepository
+  checkIns: CheckInRepository
   events: EventTracker
   /** Local mode only: wipes demo data. Absent on the real backend. */
   resetDemoData?: () => void
+  /** Local mode only: helpers for trying the app out. Absent on the real backend. */
+  devTools?: {
+    /** Moves the latest decided session a day and a half into the past so its check-in is due. */
+    backdateLatestDecision: (coupleId: string) => Promise<boolean>
+  }
 }
