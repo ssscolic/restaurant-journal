@@ -83,13 +83,16 @@ Phases B1 and B2: the database schema, row-level security, the seed and the secu
 
 ## Sign-in settings (Supabase dashboard)
 
-These are authentication settings, so you make them yourself in the dashboard under **Authentication**:
+The app signs people in with **email and password**. These are authentication settings, so you make them yourself in the dashboard under **Authentication**:
 
 | Where | Setting | Value |
 |---|---|---|
 | URL Configuration | Site URL | `http://localhost:5173` while developing, your real address later |
-| URL Configuration | Redirect URLs | Add `http://localhost:5173/**` (and later your production address with `/**`) |
+| URL Configuration | Redirect URLs | Add `http://localhost:5173/**` (and later your production address with `/**`). Used by the reset-password and confirmation links |
+| Sign In / Providers → Email | Confirm email | See the note below |
+| Sign In / Providers → Email | Minimum password length | The app requires 8; set the same here so the two agree |
+| Attack Protection | Leaked password protection | Turn on if your plan has it: rejects passwords that appear in known breaches |
 | Sign In / Providers → Google | Enable | Only when you want Google sign-in (needs a Google Cloud OAuth client) |
-| Emails / SMTP | Custom SMTP | Required before real users: the built-in sender only emails your own team and allows about 2 emails an hour |
+| Emails / SMTP | Custom SMTP | Required before real users: the built-in sender only emails your own team and allows about 2 emails an hour. Password reset and email confirmation both need it |
 
-Without the redirect URL, the emailed link sends people to the Site URL instead of the page they signed in from. Open the emailed link in the **same browser** you asked for it in.
+**Confirm email.** With it **off**, creating an account signs the person in immediately, with no email involved (easiest while developing). The downside: anyone can register an email address they don't own, so the app can't trust that an email belongs to the person using it. With it **on**, new accounts must click a link first; the app already handles that (it shows "Confirm your email"), but it needs custom SMTP to be usable. Recommended: off for now, on before real users.

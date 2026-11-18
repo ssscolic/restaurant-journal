@@ -42,15 +42,24 @@ export interface RestaurantStore {
   create(input: NewRestaurant, coupleId: string): Promise<Restaurant>
 }
 
+/**
+ * 'signed_in': the account exists and the person is now signed in.
+ * 'confirmation_required': the account was created but its email must be confirmed first
+ * (only when the backend has email confirmation switched on).
+ */
+export type SignUpResult = 'signed_in' | 'confirmation_required'
+
+/** Failures reject with an `AuthFailure` (see errors.ts) that the screen can explain. */
 export interface AuthService {
   getUser(): Promise<User | null>
   /** Returns an unsubscribe function. */
   onChange(listener: (user: User | null) => void): () => void
-  /**
-   * Local mode signs in instantly. The Supabase version will send a magic
-   * link instead and resolve once the email has been sent.
-   */
-  signInWithEmail(email: string): Promise<void>
+  signUp(email: string, password: string): Promise<SignUpResult>
+  signInWithPassword(email: string, password: string): Promise<void>
+  /** Sends a reset link. Resolves the same way whether or not the address has an account. */
+  requestPasswordReset(email: string): Promise<void>
+  /** Sets a new password for the signed-in person (including someone who arrived from a reset link). */
+  updatePassword(newPassword: string): Promise<void>
   signInWithProvider(provider: AuthProvider): Promise<void>
   signOut(): Promise<void>
 }

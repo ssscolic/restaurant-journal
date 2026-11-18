@@ -12,20 +12,41 @@
     "subtitle": "Decide together in under a minute, remember where you've been, and share your {{city}}.",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
-    "continueEmail": "Continue with email",
     "google": "Continue with Google",
     "apple": "Continue with Apple",
     "socialLater": "Google sign-in switches on when the backend is connected.",
     "demoNote": "Demo mode: your data stays on this device until the backend is connected.",
     "emailInvalid": "Please enter a valid email address.",
-    "checkEmailTitle": "Check your email",
-    "checkEmailBody": "We sent a sign-in link to {{email}}. Open it on this device to continue.",
-    "checkEmailHint": "No email? Check spam, or go back and make sure the address is right. The link works once.",
-    "useDifferentEmail": "Use a different email",
-    "sendFailed": "We couldn't send the link. Please try again in a moment.",
     "rateLimited": "Too many sign-in emails were requested. Wait a few minutes and try again.",
     "emailNotAllowed": "This address can't receive sign-in links yet: email sending is still being set up. Ask the app's owner to add you.",
-    "googleOff": "Google sign-in isn't switched on yet."
+    "googleOff": "Google sign-in isn't switched on yet.",
+    "tabsLabel": "Sign in or create an account",
+    "tabSignIn": "Sign in",
+    "tabSignUp": "Create account",
+    "passwordLabel": "Password",
+    "passwordHint": "At least {{min}} characters.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "forgot": "Forgot your password?",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least {{min}} characters.",
+    "passwordTooLong": "That password is too long. Use 72 bytes or fewer (about 72 letters).",
+    "invalidCredentials": "That email and password don't match.",
+    "userExists": "There is already an account with this email. Try signing in instead.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "emailNotConfirmed": "Please confirm your email first: open the link we sent you, then sign in.",
+    "genericFailure": "Something went wrong. Please try again in a moment.",
+    "confirmTitle": "Confirm your email",
+    "confirmBody": "We sent a link to {{email}}. Open it to finish creating your account, then sign in.",
+    "checkSpam": "No email? Check your spam folder. The link works once.",
+    "backToSignIn": "Back to sign in",
+    "resetTitle": "Reset your password",
+    "resetBody": "Enter your email and we'll send you a link to choose a new one.",
+    "resetSend": "Send reset link",
+    "resetSentTitle": "Check your email",
+    "resetSentBody": "If there is an account for {{email}}, a link to choose a new password is on its way."
   },
   "onboarding": {
     "title": "Let's set your table",
@@ -155,7 +176,11 @@
     },
     "filters": {
       "mood": "Mood",
-      "moods": { "light": "Light", "hearty": "Hearty", "new": "Something new" },
+      "moods": {
+        "light": "Light",
+        "hearty": "Hearty",
+        "new": "Something new"
+      },
       "budget": "Budget",
       "area": "Area",
       "anyHint": "Leave empty for anywhere in town.",
@@ -275,7 +300,11 @@
       "cta": "Answer"
     },
     "question": "You went to {{name}}. Would you go back?",
-    "verdicts": { "yes": "Yes", "occasion": "For the right occasion", "no": "No" },
+    "verdicts": {
+      "yes": "Yes",
+      "occasion": "For the right occasion",
+      "no": "No"
+    },
     "skip": "We didn't go",
     "saved": "Saved. Thanks!",
     "movedOffList": "{{name}} is off your want-to-try list now.",
@@ -355,7 +384,9 @@
       "showTips": "Show our dish tips",
       "showTipsHint": "Notes like “get the lamb neck”. What you spent is never shown."
     },
-    "preview": { "title": "Preview" },
+    "preview": {
+      "title": "Preview"
+    },
     "public": {
       "notFoundTitle": "This guide isn't available",
       "notFoundBody": "The link may have been turned off or replaced. Ask your friend for a new one.",
@@ -394,5 +425,14 @@
   },
   "offline": {
     "banner": "You're offline. What you've saved here is still available."
+  },
+  "resetPassword": {
+    "title": "Choose a new password",
+    "body": "For {{email}}.",
+    "newPassword": "New password",
+    "save": "Save password",
+    "expiredTitle": "This link has expired",
+    "expiredBody": "Reset links work once and only for a short time. Ask for a new one.",
+    "requestNew": "Get a new link"
   }
 }

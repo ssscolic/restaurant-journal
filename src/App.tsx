@@ -18,6 +18,7 @@ import { ServicesProvider } from '@/hooks/services'
 import { SessionProvider } from '@/hooks/session'
 import Home from '@/pages/Home'
 import Onboarding from '@/pages/Onboarding'
+import ResetPassword from '@/pages/ResetPassword'
 import Settings from '@/pages/Settings'
 import Welcome from '@/pages/Welcome'
 
@@ -30,6 +31,7 @@ export default function App() {
           <Routes>
             <Route path="/welcome" element={<PublicOnly><Welcome /></PublicOnly>} />
             <Route path="/onboarding" element={<RequireUser><Onboarding /></RequireUser>} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* The shareable guide: public, read-only, no account. */}
             <Route path="/g/:slug" element={<PublicGuidePage />} />

@@ -27,7 +27,7 @@ export function getSupabaseBrowserClient(): Client {
     const { url, key } = supabaseConfig()
     shared = createClient<Database>(url, key, {
       auth: {
-        // The emailed sign-in link carries a one-time code that is exchanged for a session.
+        // Links in emails (confirmation, password reset) carry a one-time code that is exchanged for a session.
         flowType: 'pkce',
         detectSessionInUrl: true,
         persistSession: true,

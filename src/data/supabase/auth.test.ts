@@ -140,3 +140,81 @@ describe('SupabaseAuthService Google sign-in', () => {
     expect(calledOn).not.toBe('not called')
   })
 })
+
+describe('toAuthFailure for password sign-in', () => {
+  it('maps the backend codes the screens need', () => {
+    expect(toAuthFailure({ message: 'x', code: 'invalid_credentials' }).kind).toBe('invalid_credentials')
+    expect(toAuthFailure({ message: 'x', code: 'user_already_exists' }).kind).toBe('user_exists')
+    expect(toAuthFailure({ message: 'x', code: 'email_exists' }).kind).toBe('user_exists')
+    expect(toAuthFailure({ message: 'x', code: 'weak_password' }).kind).toBe('weak_password')
+    expect(toAuthFailure({ message: 'x', code: 'email_not_confirmed' }).kind).toBe('email_not_confirmed')
+    expect(toAuthFailure({ message: 'x', code: 'over_request_rate_limit' }).kind).toBe('rate_limited')
+  })
+})
+
+describe('SupabaseAuthService email and password', () => {
+  const config = { url: 'https://example.supabase.co', key: 'public-key' }
+  beforeEach(() => vi.stubGlobal('window', { location: { origin: 'http://localhost:5173' } }))
+  afterEach(() => vi.unstubAllGlobals())
+
+  type Call = { method: string; args: unknown[] }
+
+  function service(responses: Record<string, unknown> = {}) {
+    const calls: Call[] = []
+    const answer = (method: string) => async (...args: unknown[]) => {
+      calls.push({ method, args })
+      return responses[method] ?? { data: {}, error: null }
+    }
+    const client = {
+      auth: {
+        signUp: answer('signUp'),
+        signInWithPassword: answer('signInWithPassword'),
+        resetPasswordForEmail: answer('resetPasswordForEmail'),
+        updateUser: answer('updateUser'),
+      },
+    } as unknown as ConstructorParameters<typeof SupabaseAuthService>[0]
+    return { auth: new SupabaseAuthService(client, config), calls }
+  }
+
+  it('signs up with a normalized email and reports being signed in when a session comes back', async () => {
+    const { auth, calls } = service({ signUp: { data: { user: { identities: [{}] }, session: {} }, error: null } })
+    expect(await auth.signUp('  Ana@Example.com ', 'correct horse')).toBe('signed_in')
+    expect(calls[0]?.args[0]).toMatchObject({ email: 'ana@example.com', password: 'correct horse' })
+  })
+
+  it('reports that confirmation is needed when the project requires it (no session yet)', async () => {
+    const { auth } = service({ signUp: { data: { user: { identities: [{}] }, session: null }, error: null } })
+    expect(await auth.signUp('ana@example.com', 'correct horse')).toBe('confirmation_required')
+  })
+
+  it('detects an already-registered address that the backend hides (user without identities)', async () => {
+    const { auth } = service({ signUp: { data: { user: { identities: [] }, session: null }, error: null } })
+    await expect(auth.signUp('ana@example.com', 'correct horse')).rejects.toMatchObject({ kind: 'user_exists' })
+  })
+
+  it('turns a backend error into a failure the screen can explain', async () => {
+    const { auth } = service({ signUp: { data: {}, error: { message: 'x', code: 'weak_password' } } })
+    await expect(auth.signUp('ana@example.com', '12345678')).rejects.toMatchObject({ kind: 'weak_password' })
+  })
+
+  it('signs in with a normalized email, and explains a wrong password', async () => {
+    const ok = service()
+    await ok.auth.signInWithPassword(' ANA@example.com', 'correct horse')
+    expect(ok.calls[0]?.args[0]).toEqual({ email: 'ana@example.com', password: 'correct horse' })
+
+    const bad = service({ signInWithPassword: { data: {}, error: { message: 'x', code: 'invalid_credentials' } } })
+    await expect(bad.auth.signInWithPassword('ana@example.com', 'nope')).rejects.toMatchObject({ kind: 'invalid_credentials' })
+  })
+
+  it('asks for a reset link that returns to the reset page', async () => {
+    const { auth, calls } = service()
+    await auth.requestPasswordReset(' Ana@Example.com')
+    expect(calls[0]?.args).toEqual(['ana@example.com', { redirectTo: 'http://localhost:5173/reset-password' }])
+  })
+
+  it('changes the password of whoever is signed in', async () => {
+    const { auth, calls } = service()
+    await auth.updatePassword('a brand new password')
+    expect(calls[0]?.args[0]).toEqual({ password: 'a brand new password' })
+  })
+})

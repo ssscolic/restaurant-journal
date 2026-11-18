@@ -11,7 +11,7 @@ import { SupabaseRestaurantRepository } from './restaurants'
 import { SupabaseWishlistRepository } from './wishlist'
 
 /**
- * The real backend for everything the signed-in owner does on their own: sign-in, couple,
+ * The real backend for everything the signed-in owner does on their own: sign-in (email and password), couple,
  * restaurants, want-to-try list, check-ins and guide settings (protected by row-level security).
  *
  * INTERIM, until the server functions exist (plan phases B3 to B5), these still live on the

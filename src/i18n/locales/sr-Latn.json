@@ -12,20 +12,41 @@
     "subtitle": "Odlučite zajedno za manje od minuta, zapamtite gde ste bili i podelite svoj grad: Beograd.",
     "emailLabel": "Imejl",
     "emailPlaceholder": "ti@primer.com",
-    "continueEmail": "Nastavi sa imejlom",
     "google": "Nastavi sa Google-om",
     "apple": "Nastavi sa Apple-om",
     "socialLater": "Google prijava se uključuje kada se poveže backend.",
     "demoNote": "Demo režim: podaci ostaju na ovom uređaju dok se ne poveže backend.",
     "emailInvalid": "Unesite ispravnu imejl adresu.",
-    "checkEmailTitle": "Proverite imejl",
-    "checkEmailBody": "Poslali smo link za prijavu na adresu {{email}}. Otvorite ga na ovom uređaju da biste nastavili.",
-    "checkEmailHint": "Nema poruke? Pogledajte neželjenu poštu ili se vratite i proverite adresu. Link važi samo jednom.",
-    "useDifferentEmail": "Koristi drugi imejl",
-    "sendFailed": "Nismo uspeli da pošaljemo link. Pokušajte ponovo za trenutak.",
     "rateLimited": "Zatraženo je previše imejlova za prijavu. Sačekajte nekoliko minuta i pokušajte ponovo.",
     "emailNotAllowed": "Ova adresa još ne može da primi link za prijavu: slanje imejlova se još podešava. Zamolite vlasnika aplikacije da vas doda.",
-    "googleOff": "Prijava preko Google-a još nije uključena."
+    "googleOff": "Prijava preko Google-a još nije uključena.",
+    "tabsLabel": "Prijava ili pravljenje naloga",
+    "tabSignIn": "Prijava",
+    "tabSignUp": "Napravi nalog",
+    "passwordLabel": "Lozinka",
+    "passwordHint": "Najmanje {{min}} znakova.",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "signIn": "Prijavi se",
+    "signUp": "Napravi nalog",
+    "forgot": "Zaboravljena lozinka?",
+    "passwordRequired": "Unesite lozinku.",
+    "passwordTooShort": "Koristite najmanje {{min}} znakova.",
+    "passwordTooLong": "Lozinka je predugačka. Koristite najviše 72 bajta (oko 72 slova).",
+    "invalidCredentials": "Imejl i lozinka se ne poklapaju.",
+    "userExists": "Nalog sa ovim imejlom već postoji. Pokušajte da se prijavite.",
+    "weakPassword": "Ta lozinka je previše laka za pogađanje. Probajte dužu.",
+    "emailNotConfirmed": "Prvo potvrdite imejl: otvorite link koji smo vam poslali, pa se prijavite.",
+    "genericFailure": "Nešto nije u redu. Pokušajte ponovo za trenutak.",
+    "confirmTitle": "Potvrdite imejl",
+    "confirmBody": "Poslali smo link na adresu {{email}}. Otvorite ga da završite pravljenje naloga, pa se prijavite.",
+    "checkSpam": "Nema poruke? Pogledajte neželjenu poštu. Link važi samo jednom.",
+    "backToSignIn": "Nazad na prijavu",
+    "resetTitle": "Promena lozinke",
+    "resetBody": "Unesite imejl i poslaćemo vam link za izbor nove lozinke.",
+    "resetSend": "Pošalji link",
+    "resetSentTitle": "Proverite imejl",
+    "resetSentBody": "Ako postoji nalog za {{email}}, link za izbor nove lozinke je na putu."
   },
   "onboarding": {
     "title": "Postavimo vaš sto",
@@ -157,7 +178,11 @@
     },
     "filters": {
       "mood": "Raspoloženje",
-      "moods": { "light": "Lagano", "hearty": "Obilno", "new": "Nešto novo" },
+      "moods": {
+        "light": "Lagano",
+        "hearty": "Obilno",
+        "new": "Nešto novo"
+      },
       "budget": "Budžet",
       "area": "Kraj",
       "anyHint": "Ostavite prazno za bilo koji deo grada.",
@@ -277,7 +302,11 @@
       "cta": "Odgovori"
     },
     "question": "Bili ste u: {{name}}. Biste li se vratili?",
-    "verdicts": { "yes": "Da", "occasion": "Za pravu priliku", "no": "Ne" },
+    "verdicts": {
+      "yes": "Da",
+      "occasion": "Za pravu priliku",
+      "no": "Ne"
+    },
     "skip": "Nismo išli",
     "saved": "Sačuvano. Hvala!",
     "movedOffList": "{{name}} više nije na listi želja.",
@@ -359,7 +388,9 @@
       "showTips": "Prikaži naše savete o jelima",
       "showTipsHint": "Beleške poput „uzmite jagnjeći vrat”. Iznos koji ste potrošili se nikada ne prikazuje."
     },
-    "preview": { "title": "Pregled" },
+    "preview": {
+      "title": "Pregled"
+    },
     "public": {
       "notFoundTitle": "Ovaj vodič nije dostupan",
       "notFoundBody": "Link je možda isključen ili zamenjen. Zamolite prijatelja za novi.",
@@ -399,5 +430,14 @@
   },
   "offline": {
     "banner": "Niste na mreži. Ono što ste ovde sačuvali i dalje je dostupno."
+  },
+  "resetPassword": {
+    "title": "Izaberite novu lozinku",
+    "body": "Za {{email}}.",
+    "newPassword": "Nova lozinka",
+    "save": "Sačuvaj lozinku",
+    "expiredTitle": "Ovaj link je istekao",
+    "expiredBody": "Linkovi za promenu lozinke rade jednom i kratko. Zatražite novi.",
+    "requestNew": "Pošalji novi link"
   }
 }

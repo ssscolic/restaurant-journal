@@ -2,7 +2,7 @@ import type { User as SupabaseUser } from '@supabase/supabase-js'
 import type { AuthProvider, User } from '@/domain/types'
 import { nameFromEmail } from '@/lib/utils'
 import { AuthFailure } from '../errors'
-import type { AuthService } from '../ports'
+import type { AuthService, SignUpResult } from '../ports'
 import type { Client } from './client'
 
 /** The app's view of a signed-in person. Anyone without an email address is not supported. */
@@ -22,6 +22,10 @@ export function toUser(user: SupabaseUser | null | undefined): User | null {
 /** Turns an error from Supabase Auth into something the sign-in screen can explain. */
 export function toAuthFailure(error: { message: string; code?: string; status?: number }): AuthFailure {
   const code = error.code ?? ''
+  if (code === 'invalid_credentials') return new AuthFailure('invalid_credentials', error.message)
+  if (code === 'user_already_exists' || code === 'email_exists') return new AuthFailure('user_exists', error.message)
+  if (code === 'weak_password') return new AuthFailure('weak_password', error.message)
+  if (code === 'email_not_confirmed') return new AuthFailure('email_not_confirmed', error.message)
   if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || error.status === 429) {
     return new AuthFailure('rate_limited', error.message)
   }
@@ -32,7 +36,7 @@ export function toAuthFailure(error: { message: string; code?: string; status?: 
   return new AuthFailure('failed', error.message)
 }
 
-/** Sign-in with Supabase Auth: an emailed magic link, and Google. */
+/** Sign-in with Supabase Auth: email and password (with password reset), and Google. */
 export class SupabaseAuthService implements AuthService {
   private client: Client
   private config: { url: string; key: string }
@@ -69,7 +73,7 @@ export class SupabaseAuthService implements AuthService {
   }
 
   async getUser(): Promise<User | null> {
-    // Also finishes a sign-in in progress: it waits for the one-time code in the URL to be exchanged.
+    // Also finishes a sign-in from a link (confirmation or password reset): it waits for the code in the URL.
     const { data, error } = await this.client.auth.getSession()
     if (error) throw toAuthFailure(error)
     return toUser(data.session?.user)
@@ -83,12 +87,38 @@ export class SupabaseAuthService implements AuthService {
     return () => data.subscription.unsubscribe()
   }
 
-  /** Resolves once the email has been sent. The person is signed in later, by opening the link. */
-  async signInWithEmail(email: string): Promise<void> {
-    const { error } = await this.client.auth.signInWithOtp({
+  async signUp(email: string, password: string): Promise<SignUpResult> {
+    const { data, error } = await this.client.auth.signUp({
       email: email.trim().toLowerCase(),
-      options: { emailRedirectTo: `${window.location.origin}/`, shouldCreateUser: true },
+      password,
+      // Only used if the project requires the email to be confirmed: where the link brings them back.
+      options: { emailRedirectTo: `${window.location.origin}/` },
     })
+    if (error) throw toAuthFailure(error)
+    // With confirmation required, an already-registered address comes back as a user with no
+    // identities (so the response doesn't reveal who has an account). Say so, rather than
+    // telling them to wait for an email that will never arrive.
+    if (data.user && data.user.identities?.length === 0) throw new AuthFailure('user_exists')
+    return data.session ? 'signed_in' : 'confirmation_required'
+  }
+
+  async signInWithPassword(email: string, password: string): Promise<void> {
+    const { error } = await this.client.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password,
+    })
+    if (error) throw toAuthFailure(error)
+  }
+
+  async requestPasswordReset(email: string): Promise<void> {
+    const { error } = await this.client.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+    if (error) throw toAuthFailure(error)
+  }
+
+  async updatePassword(newPassword: string): Promise<void> {
+    const { error } = await this.client.auth.updateUser({ password: newPassword })
     if (error) throw toAuthFailure(error)
   }
 

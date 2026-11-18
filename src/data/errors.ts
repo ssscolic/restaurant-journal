@@ -1,5 +1,13 @@
 export type AuthFailureKind =
-  /** Too many sign-in emails were requested. */
+  /** Wrong email or password. Deliberately does not say which. */
+  | 'invalid_credentials'
+  /** Tried to create an account for an email that already has one. */
+  | 'user_exists'
+  /** The backend refused the password (too short, or too common). */
+  | 'weak_password'
+  /** The account exists but its email hasn't been confirmed yet. */
+  | 'email_not_confirmed'
+  /** Too many attempts or emails were requested. */
   | 'rate_limited'
   /** This email can't receive messages yet (the project's email sending isn't open to everyone). */
   | 'email_not_allowed'

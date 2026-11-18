@@ -139,7 +139,7 @@ If you add a backend host (Supabase), add it to `connect-src` in the Content-Sec
 
 Set `VITE_BACKEND=supabase` (plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, see `.env.example`) to use the real backend. `local` (the default) keeps everything in the browser for demos and fast tests.
 
-**What is on the backend now** (protected by row-level security, so each owner can only reach their own couple's rows): sign-in (emailed magic link; Google once it is switched on in the project), the couple and partner name, restaurants (the curated list plus places a couple adds), the want-to-try list, check-ins, and guide settings. The schema is in `supabase/migrations/`, the curated restaurants in `supabase/seed.sql` (generated from `src/data/seed/restaurants.seed.json`), and the security tests in `supabase/tests/rls_impersonation.sql`.
+**What is on the backend now** (protected by row-level security, so each owner can only reach their own couple's rows): sign-in with email and password (create account, sign in, reset a forgotten password; Google once it is switched on in the project), the couple and partner name, restaurants (the curated list plus places a couple adds), the want-to-try list, check-ins, and guide settings. The schema is in `supabase/migrations/`, the curated restaurants in `supabase/seed.sql` (generated from `src/data/seed/restaurants.seed.json`), and the security tests in `supabase/tests/rls_impersonation.sql`.
 
 **Still on the device for now** (so they only work on the device that created them): decision sessions and analytics events, the partner's personal link, and public access to the guide. They move to server functions in the next phases of the plan:
 
