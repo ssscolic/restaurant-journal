@@ -1,6 +1,5 @@
-import type { PartnerContext } from '@/domain/types'
+import type { Couple, PartnerContext } from '@/domain/types'
 import type { PartnerAccess } from '../ports'
-import type { LocalCoupleRepository } from './couples'
 import { readJson, writeJson } from './storage'
 
 const KEY = 'invites'
@@ -15,9 +14,9 @@ function randomToken(): string {
 }
 
 export class LocalPartnerAccess implements PartnerAccess {
-  private couples: LocalCoupleRepository
+  private couples: { getById(coupleId: string): Promise<Couple | null> }
 
-  constructor(couples: LocalCoupleRepository) {
+  constructor(couples: { getById(coupleId: string): Promise<Couple | null> }) {
     this.couples = couples
   }
 

@@ -1,6 +1,5 @@
-import { z } from 'zod'
 import type { Guide, GuidePatch, PublicGuide, Restaurant } from '@/domain/types'
-import { buildPublicGuide } from '@/lib/guide'
+import { applyGuidePatch, buildPublicGuide } from '@/lib/guide'
 import type { CheckInRepository, EventTracker, GuideRepository, RestaurantProvider } from '../ports'
 import { readJson, writeJson } from './storage'
 
@@ -17,12 +16,6 @@ function randomSlug(): string {
   crypto.getRandomValues(bytes)
   return Array.from(bytes, (b) => SLUG_ALPHABET[b % SLUG_ALPHABET.length]).join('')
 }
-
-const patchSchema = z.object({
-  title: z.string().trim().max(60).nullable().optional(),
-  isPublic: z.boolean().optional(),
-  showDishNotes: z.boolean().optional(),
-})
 
 export interface LocalGuideOptions {
   checkIns: CheckInRepository
@@ -78,13 +71,9 @@ export class LocalGuideRepository implements GuideRepository {
 
   async update(coupleId: string, patch: GuidePatch): Promise<Guide> {
     const current = await this.getForCouple(coupleId)
-    const parsed = patchSchema.parse(patch)
-    const title = parsed.title === undefined ? current.title : parsed.title === null || parsed.title === '' ? null : parsed.title
     const next: Guide = {
       ...current,
-      title,
-      isPublic: parsed.isPublic ?? current.isPublic,
-      showDishNotes: parsed.showDishNotes ?? current.showDishNotes,
+      ...applyGuidePatch(current, patch),
       updatedAt: this.now().toISOString(),
     }
     this.save(next)

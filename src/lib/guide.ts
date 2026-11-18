@@ -1,8 +1,10 @@
+import { z } from 'zod'
 import { OCCASION_IDS } from '@/config/occasions'
 import type {
   CheckIn,
   Guide,
   GuideGroupId,
+  GuidePatch,
   PublicGuide,
   PublicGuidePlace,
   Restaurant,
@@ -91,4 +93,26 @@ export function buildPublicGuide(input: {
 
 function isKnownOccasion(tag: string): boolean {
   return (OCCASION_IDS as readonly string[]).includes(tag)
+}
+
+const guidePatchSchema = z.object({
+  title: z.string().trim().max(60).nullable().optional(),
+  isPublic: z.boolean().optional(),
+  showDishNotes: z.boolean().optional(),
+})
+
+/**
+ * Validates a change to the guide settings and applies it to the current ones.
+ * An empty or null title means "use the default title". Throws a ZodError for a bad value.
+ */
+export function applyGuidePatch(
+  current: Pick<Guide, 'title' | 'isPublic' | 'showDishNotes'>,
+  patch: GuidePatch,
+): Pick<Guide, 'title' | 'isPublic' | 'showDishNotes'> {
+  const parsed = guidePatchSchema.parse(patch)
+  return {
+    title: parsed.title === undefined ? current.title : parsed.title ? parsed.title : null,
+    isPublic: parsed.isPublic ?? current.isPublic,
+    showDishNotes: parsed.showDishNotes ?? current.showDishNotes,
+  }
 }

@@ -17,7 +17,15 @@
     "apple": "Nastavi sa Apple-om",
     "socialLater": "Google prijava se uključuje kada se poveže backend.",
     "demoNote": "Demo režim: podaci ostaju na ovom uređaju dok se ne poveže backend.",
-    "emailInvalid": "Unesite ispravnu imejl adresu."
+    "emailInvalid": "Unesite ispravnu imejl adresu.",
+    "checkEmailTitle": "Proverite imejl",
+    "checkEmailBody": "Poslali smo link za prijavu na adresu {{email}}. Otvorite ga na ovom uređaju da biste nastavili.",
+    "checkEmailHint": "Nema poruke? Pogledajte neželjenu poštu ili se vratite i proverite adresu. Link važi samo jednom.",
+    "useDifferentEmail": "Koristi drugi imejl",
+    "sendFailed": "Nismo uspeli da pošaljemo link. Pokušajte ponovo za trenutak.",
+    "rateLimited": "Zatraženo je previše imejlova za prijavu. Sačekajte nekoliko minuta i pokušajte ponovo.",
+    "emailNotAllowed": "Ova adresa još ne može da primi link za prijavu: slanje imejlova se još podešava. Zamolite vlasnika aplikacije da vas doda.",
+    "googleOff": "Prijava preko Google-a još nije uključena."
   },
   "onboarding": {
     "title": "Postavimo vaš sto",
@@ -56,6 +64,7 @@
     "demoDataBody": "Sve se čuva u ovom pregledaču dok gradimo front end.",
     "reset": "Obriši demo podatke",
     "resetConfirm": "Ovo briše nalog, par i liste na ovom uređaju. Nastaviti?",
+    "testing": "Pomoć za testiranje",
     "backdate": "Pretvaraj se da je naš poslednji obrok bio juče",
     "backdateDone": "Gotovo. Pogledajte početnu stranu.",
     "backdateNone": "Još nema odlučene sesije."

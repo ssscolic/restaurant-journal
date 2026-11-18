@@ -17,7 +17,15 @@
     "apple": "Continue with Apple",
     "socialLater": "Google sign-in switches on when the backend is connected.",
     "demoNote": "Demo mode: your data stays on this device until the backend is connected.",
-    "emailInvalid": "Please enter a valid email address."
+    "emailInvalid": "Please enter a valid email address.",
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "We sent a sign-in link to {{email}}. Open it on this device to continue.",
+    "checkEmailHint": "No email? Check spam, or go back and make sure the address is right. The link works once.",
+    "useDifferentEmail": "Use a different email",
+    "sendFailed": "We couldn't send the link. Please try again in a moment.",
+    "rateLimited": "Too many sign-in emails were requested. Wait a few minutes and try again.",
+    "emailNotAllowed": "This address can't receive sign-in links yet: email sending is still being set up. Ask the app's owner to add you.",
+    "googleOff": "Google sign-in isn't switched on yet."
   },
   "onboarding": {
     "title": "Let's set your table",
@@ -56,6 +64,7 @@
     "demoDataBody": "Everything is stored in this browser while we build the front end.",
     "reset": "Reset demo data",
     "resetConfirm": "This clears your account, couple and lists on this device. Continue?",
+    "testing": "Testing helpers",
     "backdate": "Pretend our last meal was yesterday",
     "backdateDone": "Done. Check the home screen.",
     "backdateNone": "No decided session yet."

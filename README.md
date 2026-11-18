@@ -135,24 +135,26 @@ The app is a static single-page app. `vercel.json` adds the SPA fallback, cachin
 
 If you add a backend host (Supabase), add it to `connect-src` in the Content-Security-Policy in `vercel.json`.
 
-## Connecting Supabase (next step)
+## Supabase backend
 
-The UI only talks to the interfaces in `src/data/ports.ts`. To go live, write Supabase implementations of `Services` and choose them in `src/hooks/services.tsx`:
+Set `VITE_BACKEND=supabase` (plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, see `.env.example`) to use the real backend. `local` (the default) keeps everything in the browser for demos and fast tests.
 
-| Interface | Supabase |
+**What is on the backend now** (protected by row-level security, so each owner can only reach their own couple's rows): sign-in (emailed magic link; Google once it is switched on in the project), the couple and partner name, restaurants (the curated list plus places a couple adds), the want-to-try list, check-ins, and guide settings. The schema is in `supabase/migrations/`, the curated restaurants in `supabase/seed.sql` (generated from `src/data/seed/restaurants.seed.json`), and the security tests in `supabase/tests/rls_impersonation.sql`.
+
+**Still on the device for now** (so they only work on the device that created them): decision sessions and analytics events, the partner's personal link, and public access to the guide. They move to server functions in the next phases of the plan:
+
+| Interface | Plan |
 |---|---|
-| `AuthService` | Supabase Auth: email magic link and Google (Apple later, needs an Apple Developer account) |
-| `CoupleRepository`, `RestaurantProvider/Store`, `WishlistRepository`, `CheckInRepository`, `GuideRepository` | Tables mirroring `src/domain/types.ts`, with row-level security so only the owner reads and writes their couple's rows |
-| `PartnerAccess` | Server-validated token stored as a hash; the partner gets an httpOnly cookie, and partner actions run through server functions (the partner has no Supabase session) |
-| `SessionRepository` | Server functions that apply the rules in `src/lib/decision` and return only each person's `SessionView`. Add realtime or short polling for the live reveal |
-| `GuideRepository.getPublicBySlug` / `recordView` | A server function returning only the `PublicGuide` shape; never expose the tables to anonymous users. Render this route on the server to get link previews |
-| `EventTracker` | Insert into the `events` table from `docs/analytics.sql`; reads restricted to an admin role |
+| `SessionRepository` | Server functions that apply the rules in `src/lib/decision` and return only each person's `SessionView`; the table has no client access because it holds both people's secret picks |
+| `PartnerAccess` | A link derived on the server (`HMAC(secret, partner id + rotation)`), exchanged for an httpOnly cookie; the partner has no Supabase login |
+| `GuideRepository.getPublicBySlug` / `recordView` | A server function returning only the `PublicGuide` shape; also renders link previews |
+| `EventTracker` | Insert into the `events` table from `docs/analytics.sql`; reads restricted to admins |
 
-Also needed: server enforcement of the admin rule, a nightly cleanup of expired sessions if wanted, and (optionally) an email or push reminder for the morning check-in.
+Changing the database: add a migration file under `supabase/migrations/`, apply it, re-run the security test, and regenerate `src/data/supabase/database.types.ts`. The first-time setup steps are in `docs/backend-setup.md`.
 
 ## Known limits
 
-- **No backend:** sign-in is a local stand-in (Google and Apple are disabled), and all links (partner, session, guide) only work in the browser that created them.
+- **Partly on a backend:** with `VITE_BACKEND=supabase` your lists, check-ins and guide settings are saved in the cloud, but decision sessions, the partner link and the public guide link still only work on the device that created them (see above). With `local`, sign-in is a stand-in and nothing leaves the browser.
 - **No rich link previews** for the guide link (the image and title in a chat): they need server rendering.
 - **The morning prompt** only appears when someone opens the app (no email or push).
 - **Service worker and offline behavior are untested** in the environment this was built in (the embedded browser doesn't support service workers). The build generates the worker and caches the app shell and fonts; please check install and offline on a real phone.

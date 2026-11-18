@@ -1,15 +1,9 @@
 import type { AuthProvider, User } from '@/domain/types'
 import type { AuthService } from '../ports'
-import { newId } from '@/lib/utils'
+import { nameFromEmail, newId } from '@/lib/utils'
 import { readJson, removeKey, writeJson } from './storage'
 
 const KEY = 'session'
-
-function nameFromEmail(email: string): string {
-  const local = email.split('@')[0] ?? ''
-  const word = local.split(/[._-]/)[0] ?? ''
-  return word ? word.charAt(0).toUpperCase() + word.slice(1) : ''
-}
 
 /**
  * Front-end-only stand-in for Supabase Auth. It "signs in" instantly and keeps

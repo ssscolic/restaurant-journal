@@ -62,25 +62,27 @@ export default function Settings() {
         </Link>
       ) : null}
 
+      {devTools && couple ? (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-lg">{t('settings.testing')}</h2>
+          <Button
+            variant="secondary"
+            onClick={() =>
+              void devTools.backdateLatestDecision(couple.id).then((ok) => setBackdated(ok ? 'done' : 'none'))
+            }
+          >
+            {t('settings.backdate')}
+          </Button>
+          <p role="status" className="min-h-5 text-sm text-muted">
+            {backdated === 'done' ? t('settings.backdateDone') : backdated === 'none' ? t('settings.backdateNone') : ''}
+          </p>
+        </section>
+      ) : null}
+
       {resetDemoData ? (
         <section className="flex flex-col gap-3">
           <h2 className="text-lg">{t('settings.demoData')}</h2>
           <p className="text-sm text-muted">{t('settings.demoDataBody')}</p>
-          {devTools && couple ? (
-            <>
-              <Button
-                variant="secondary"
-                onClick={() =>
-                  void devTools.backdateLatestDecision(couple.id).then((ok) => setBackdated(ok ? 'done' : 'none'))
-                }
-              >
-                {t('settings.backdate')}
-              </Button>
-              <p role="status" className="min-h-5 text-sm text-muted">
-                {backdated === 'done' ? t('settings.backdateDone') : backdated === 'none' ? t('settings.backdateNone') : ''}
-              </p>
-            </>
-          ) : null}
           <Button
             variant="ghost"
             onClick={() => {

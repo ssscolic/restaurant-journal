@@ -77,6 +77,19 @@ vercel deploy
 
 Open `<preview-url>/api/health`. Done when it returns `"ok": true` with both checks true. If it doesn't, that is exactly what the spike is for: we fix how the server code is built before writing more of it.
 
-## What I do once these are done
+## What was done after these steps
 
-Phase B1: the database schema, row-level security, the seed, and the database tests.
+Phases B1 and B2: the database schema, row-level security, the seed and the security tests, and the front end's connection (sign-in, couple, restaurants, list, check-ins, guide settings). Next is the server-function work (B3 onwards): sessions, the partner link, and the public guide.
+
+## Sign-in settings (Supabase dashboard)
+
+These are authentication settings, so you make them yourself in the dashboard under **Authentication**:
+
+| Where | Setting | Value |
+|---|---|---|
+| URL Configuration | Site URL | `http://localhost:5173` while developing, your real address later |
+| URL Configuration | Redirect URLs | Add `http://localhost:5173/**` (and later your production address with `/**`) |
+| Sign In / Providers → Google | Enable | Only when you want Google sign-in (needs a Google Cloud OAuth client) |
+| Emails / SMTP | Custom SMTP | Required before real users: the built-in sender only emails your own team and allows about 2 emails an hour |
+
+Without the redirect URL, the emailed link sends people to the Site URL instead of the page they signed in from. Open the emailed link in the **same browser** you asked for it in.

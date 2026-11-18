@@ -22,3 +22,10 @@ export function priceLabel(level: number | null): string {
   if (level === null) return ''
   return '€'.repeat(Math.min(Math.max(level, 1), 3))
 }
+
+/** "ana.test@example.com" -> "Ana": a friendly first name guess from an email address. */
+export function nameFromEmail(email: string): string {
+  const local = email.split('@')[0] ?? ''
+  const word = local.split(/[._-]/)[0] ?? ''
+  return word ? word.charAt(0).toUpperCase() + word.slice(1) : ''
+}
