@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 import type { Services } from '@/data/ports'
+import { backend } from '@/data/backend'
 import { createLocalServices } from '@/data/local'
 
 const ServicesContext = createContext<Services | null>(null)
@@ -15,7 +16,13 @@ export function ServicesProvider({
   children: ReactNode
   services?: Services
 }) {
-  const value = useMemo(() => services ?? createLocalServices(), [services])
+  const value = useMemo(() => {
+    if (services) return services
+    if (backend === 'supabase') {
+      throw new Error('VITE_BACKEND=supabase is not implemented yet (it arrives in Phase B2). Use local.')
+    }
+    return createLocalServices()
+  }, [services])
   return <ServicesContext.Provider value={value}>{children}</ServicesContext.Provider>
 }
 
