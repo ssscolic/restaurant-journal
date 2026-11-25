@@ -4,6 +4,8 @@
   --color-cream: #fbf5ec;
   --color-sand: #f2e7d5;
   --color-line: #e6d8c3;
+  /* Borders of form controls and the off state of switches: 3:1 or more on white, cream and sand (WCAG 1.4.11). */
+  --color-field: #8a7b6e;
   --color-ink: #2b1f1a;
   --color-muted: #6f5f54;
   --color-clay: #b84a33;

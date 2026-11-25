@@ -21,7 +21,7 @@ export function Chip({
       className={`min-h-11 rounded-full border px-4 text-base font-medium transition-colors disabled:opacity-50 ${
         selected
           ? 'border-clay bg-clay text-white'
-          : 'border-line bg-white text-ink hover:bg-sand'
+          : 'border-field bg-white text-ink hover:bg-sand'
       }`}
     >
       {children}

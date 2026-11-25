@@ -60,7 +60,7 @@ export function PartnerGate() {
 
   if (state.status === 'invalid' || !ctx || !scope) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-6 py-10">
+      <main id="main" tabIndex={-1} className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-6 py-10 outline-none">
         <span className="font-display text-2xl text-clay">{brand.name}</span>
         <h1 className="text-3xl">{t('partner.invalidTitle')}</h1>
         <p className="text-muted">{t('partner.invalidBody')}</p>
@@ -71,7 +71,7 @@ export function PartnerGate() {
         >
           {t('partner.haveAccount')}
         </Link>
-      </div>
+      </main>
     )
   }
 
@@ -87,7 +87,7 @@ export function PartnerGate() {
             {t('partner.invitedBy', { name: ctx.partnerName, owner: ctx.ownerName })}
           </p>
         </header>
-        <main id="main" className="flex-1 px-5 pb-6">
+        <main id="main" tabIndex={-1} className="flex-1 px-5 pb-6 outline-none">
           <Outlet />
         </main>
         <footer className="px-5 pb-28 text-center">

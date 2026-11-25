@@ -81,6 +81,10 @@ Open `<preview-url>/api/health`. Done when it returns `"ok": true` with both che
 
 Phases B1 and B2: the database schema, row-level security, the seed and the security tests, and the front end's connection (sign-in, couple, restaurants, list, check-ins, guide settings). Next is the server-function work (B3 onwards): sessions, the partner link, and the public guide.
 
+## Security headers and the Supabase URL
+
+`vercel.json` sets a Content-Security-Policy whose `connect-src` lists the Supabase project the browser may talk to (both `https://` and `wss://`). It currently names the development project. When you create the staging or production project, add its URL there too, or every sign-in and data request will be blocked in the deployed app.
+
 ## Sign-in settings (Supabase dashboard)
 
 The app signs people in with **email and password**. These are authentication settings, so you make them yourself in the dashboard under **Authentication**:

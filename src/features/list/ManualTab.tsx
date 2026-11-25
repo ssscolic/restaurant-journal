@@ -241,7 +241,7 @@ export function ManualTab({ scope, initialName, onDone }: Props) {
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder={t('list.note.placeholder')}
-          className="rounded-2xl border border-line bg-white px-4 py-3 text-base placeholder:text-muted/70"
+          className="rounded-2xl border border-field bg-white px-4 py-3 text-base placeholder:text-muted/70"
         />
       </div>
 

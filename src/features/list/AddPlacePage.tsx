@@ -37,7 +37,7 @@ export default function AddPlacePage() {
         <h1 className="text-3xl">{t('add.title')}</h1>
         <Link
           to={scope.listPath}
-          className="inline-flex min-h-11 items-center rounded-xl px-3 font-medium text-clay hover:bg-sand"
+          className="inline-flex min-h-11 items-center rounded-xl px-3 font-medium text-clay hover:bg-sand hover:text-clay-dark"
         >
           {t('add.done')}
         </Link>

@@ -55,7 +55,7 @@ export function SearchTab({ onListIds, onAdd, onAddManually }: Props) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t('add.searchPlaceholder')}
           autoComplete="off"
-          className="min-h-12 rounded-2xl border border-line bg-white px-4 text-base placeholder:text-muted/70"
+          className="min-h-12 rounded-2xl border border-field bg-white px-4 text-base placeholder:text-muted/70"
         />
       </div>
 

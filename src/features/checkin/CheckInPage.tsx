@@ -227,7 +227,7 @@ export default function CheckInPage() {
             value={dishNotes}
             onChange={(e) => setDishNotes(e.target.value)}
             placeholder={t('checkin.dishPlaceholder')}
-            className="rounded-2xl border border-line bg-cream px-4 py-3 text-base placeholder:text-muted/70"
+            className="rounded-2xl border border-field bg-cream px-4 py-3 text-base placeholder:text-muted/70"
           />
         </div>
 

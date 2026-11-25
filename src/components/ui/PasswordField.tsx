@@ -37,7 +37,7 @@ export function PasswordField({
           spellCheck={false}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
-          className="min-h-12 w-full rounded-2xl border border-line bg-white py-0 pr-14 pl-4 text-base text-ink"
+          className="min-h-12 w-full rounded-2xl border border-field bg-white py-0 pr-14 pl-4 text-base text-ink"
           {...rest}
         />
         <button

@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from '@/components/layout/AppShell'
 import { OfflineBanner } from '@/components/layout/OfflineBanner'
+import { RouteAnnouncer } from '@/components/layout/RouteAnnouncer'
 import { PublicOnly, RequireSetup, RequireUser } from '@/components/layout/guards'
 import MetricsPage from '@/features/admin/MetricsPage'
 import CheckInPage from '@/features/checkin/CheckInPage'
@@ -28,6 +29,7 @@ export default function App() {
       <SessionProvider>
         <OfflineBanner />
         <BrowserRouter>
+          <RouteAnnouncer />
           <Routes>
             <Route path="/welcome" element={<PublicOnly><Welcome /></PublicOnly>} />
             <Route path="/onboarding" element={<RequireUser><Onboarding /></RequireUser>} />

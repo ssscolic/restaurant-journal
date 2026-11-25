@@ -54,13 +54,13 @@ export default function ResetPassword() {
   }
 
   const shell = (children: React.ReactNode) => (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-6 py-10">
+    <main id="main" tabIndex={-1} className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-6 py-10 outline-none">
       <div className="flex items-center justify-between gap-3">
         <span className="font-display text-2xl text-clay">{brand.name}</span>
         <LanguageSwitch />
       </div>
       {children}
-    </div>
+    </main>
   )
 
   if (status === 'loading') {

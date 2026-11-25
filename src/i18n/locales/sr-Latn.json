@@ -56,6 +56,16 @@
     "start": "Počni",
     "required": "Unesite oba imena."
   },
+  "pageTitle": {
+    "welcome": "Prijava",
+    "onboarding": "Postavimo vaš sto",
+    "resetPassword": "Izaberite novu lozinku",
+    "add": "Dodaj mesto",
+    "session": "Odlučujemo zajedno",
+    "checkIn": "Kako je bilo?",
+    "log": "Gde smo bili",
+    "metrics": "Statistika korišćenja"
+  },
   "nav": {
     "home": "Početna",
     "list": "Želimo da probamo",

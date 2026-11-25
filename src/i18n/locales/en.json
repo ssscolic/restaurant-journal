@@ -56,6 +56,16 @@
     "start": "Start",
     "required": "Please fill in both names."
   },
+  "pageTitle": {
+    "welcome": "Sign in",
+    "onboarding": "Set up your table",
+    "resetPassword": "Choose a new password",
+    "add": "Add a place",
+    "session": "Deciding together",
+    "checkIn": "How was it?",
+    "log": "Where we've been",
+    "metrics": "Usage stats"
+  },
   "nav": {
     "home": "Home",
     "list": "Want to try",

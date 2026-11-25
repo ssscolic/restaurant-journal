@@ -6,7 +6,7 @@ const styles: Record<Variant, string> = {
   primary: 'bg-clay text-white hover:bg-clay-dark disabled:bg-clay/50',
   secondary:
     'bg-white text-ink border border-line hover:bg-sand disabled:text-muted/60 disabled:hover:bg-white',
-  ghost: 'text-clay hover:bg-sand disabled:text-muted/60',
+  ghost: 'text-clay hover:bg-sand hover:text-clay-dark disabled:text-muted/60',
 }
 
 export function Button({

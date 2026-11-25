@@ -30,7 +30,7 @@ export default function Onboarding() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-6 py-10">
+    <main id="main" tabIndex={-1} className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-8 px-6 py-10 outline-none">
       <div className="flex flex-col gap-3">
         <h1 className="text-3xl">{t('onboarding.title')}</h1>
         <p className="text-muted">{t('onboarding.subtitle')}</p>
@@ -52,6 +52,6 @@ export default function Onboarding() {
           {t('onboarding.start')}
         </Button>
       </form>
-    </div>
+    </main>
   )
 }

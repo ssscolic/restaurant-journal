@@ -15,7 +15,7 @@ export function TextField({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="min-h-12 rounded-2xl border border-line bg-white px-4 text-base text-ink placeholder:text-muted/70"
+        className="min-h-12 rounded-2xl border border-field bg-white px-4 text-base text-ink placeholder:text-muted/70"
         {...rest}
       />
       {error ? (

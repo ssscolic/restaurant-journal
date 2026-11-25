@@ -29,7 +29,7 @@ export function Switch({
       >
         <span
           aria-hidden="true"
-          className={`relative block h-8 w-14 rounded-full transition-colors ${checked ? 'bg-olive' : 'bg-line'}`}
+          className={`relative block h-8 w-14 rounded-full transition-colors ${checked ? 'bg-olive' : 'bg-field'}`}
         >
           <span
             className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${

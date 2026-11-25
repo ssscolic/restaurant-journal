@@ -62,7 +62,7 @@ export function WishlistCard({ entry, addedByName, canRemove, onSaveNote, onRemo
             autoFocus
             placeholder={t('list.note.placeholder')}
             onChange={(e) => setDraft(e.target.value)}
-            className="rounded-2xl border border-line bg-cream px-4 py-3 text-base"
+            className="rounded-2xl border border-field bg-cream px-4 py-3 text-base"
           />
           <div className="flex gap-2">
             <Button variant="secondary" className="min-h-11" onClick={() => setEditing(false)}>

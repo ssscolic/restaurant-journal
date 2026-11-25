@@ -6,7 +6,7 @@ function PlaceCard({ place }: { place: PublicGuidePlace }) {
   const { t } = useTranslation()
   const meta = [place.neighborhood, place.cuisine, priceLabel(place.priceLevel)].filter(Boolean).join(' · ')
   const linkClass =
-    'inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-clay underline underline-offset-2 hover:bg-sand'
+    'inline-flex min-h-11 items-center rounded-xl px-3 text-sm font-medium text-clay underline underline-offset-2 hover:bg-sand hover:text-clay-dark'
 
   return (
     <li className="flex flex-col gap-3 rounded-3xl border border-line bg-white p-5">

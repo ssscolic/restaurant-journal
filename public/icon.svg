@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#B84A33"/>
-  <circle cx="204" cy="256" r="104" fill="#FBF5EC"/>
-  <circle cx="308" cy="256" r="104" fill="#E9A23B" fill-opacity="0.92"/>
-  <path d="M256 168a104 104 0 0 1 0 176a104 104 0 0 1 0-176z" fill="#2B1F1A"/>
+<svg width="512" height="512" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- App icon: the favicon artwork, full-bleed (no rounded corners) with the glyph at 80% so it stays inside the maskable safe zone. -->
+<rect width="48" height="48" fill="#FAF7F2"/>
+<g transform="translate(24 24) scale(0.8) translate(-24 -24)" stroke="#6B5A52" stroke-width="2.4" stroke-linecap="round">
+<path d="M29.9999 8.99878L26.5499 12.4488C25.7254 13.29 25.2635 14.4209 25.2635 15.5988C25.2635 16.7767 25.7254 17.9076 26.5499 18.7488L29.2499 21.4488C30.0911 22.2733 31.222 22.7351 32.3999 22.7351C33.5778 22.7351 34.7087 22.2733 35.5499 21.4488L38.9999 17.9988"/>
+<path d="M28.5009 28.4999L10.9509 10.95C10.3522 11.5365 9.87663 12.2367 9.55193 13.0094C9.22724 13.7821 9.06 14.6118 9.06 15.45C9.06 16.2881 9.22724 17.1178 9.55193 17.8905C9.87663 18.6632 10.3522 19.3634 10.9509 19.95L21.9009 30.8999C22.9509 31.9499 24.9009 31.9499 26.1009 30.8999L28.5009 28.4999ZM28.5009 28.4999L39.0009 39"/>
+<path d="M9.15002 38.6988L18.75 29.2488"/>
+<path d="M34.5 13.4988L24 23.9988"/>
+</g>
 </svg>
