@@ -1,10 +1,31 @@
 # TableMatch (working name)
 
+![TableMatch: decide where to eat together, remember where you've been, share your Belgrade](docs/images/cover.png)
+
 A mobile-first PWA that helps couples in Belgrade decide where to eat, remembers where they've been, and turns their favorites into a shareable city guide.
 
 1. **Decide together** in under a minute: each person secretly picks up to 3 places and only the overlap is revealed ("Secret 3").
 2. **The morning after**, one tap: "Would you go back?" builds the couple's log with almost no effort.
 3. **Share "My Belgrade"**: a public, read-only guide built from the places they'd return to, grouped by occasion.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/welcome.png" width="180" alt="Sign in or create an account"><br><sub>Sign in</sub></td>
+    <td align="center"><img src="docs/images/home.png" width="180" alt="Home, with the morning-after prompt"><br><sub>Home</sub></td>
+    <td align="center"><img src="docs/images/want-to-try.png" width="180" alt="The shared want-to-try list"><br><sub>Want to try</sub></td>
+    <td align="center"><img src="docs/images/secret-picks.png" width="180" alt="Secretly picking up to three places"><br><sub>Secret 3</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/reveal.png" width="180" alt="Only the place you both picked is revealed"><br><sub>The reveal</sub></td>
+    <td align="center"><img src="docs/images/decided.png" width="180" alt="It's decided"><br><sub>Decided</sub></td>
+    <td align="center"><img src="docs/images/check-in.png" width="180" alt="Would you go back? One-tap check-in"><br><sub>Next morning</sub></td>
+    <td align="center"><img src="docs/images/my-belgrade.png" width="180" alt="The public My Belgrade guide"><br><sub>My Belgrade</sub></td>
+  </tr>
+</table>
+
+<sub>Captured from the demo build with sample data. The restaurant names are placeholders.</sub>
 
 > **Current state: front end only.** React + Vite + TypeScript with no backend. All data lives in the browser (localStorage) behind interfaces, so Supabase can replace it later without UI changes. See [Known limits](#known-limits) before relying on it for anything real.
 
